@@ -21,18 +21,20 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 .sim-panel{min-width:0;border:1px solid #31506d;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#122d48,#071525);box-shadow:0 22px 60px #0005}
 .sim-top{height:42px;padding:0 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #ffffff17;color:#c5d9eb;font-size:.67rem;letter-spacing:.11em}.sim-top #simStatusText{margin-left:auto;color:#7ee7d2;font-weight:900}.live-dot{width:7px;height:7px;border-radius:50%;background:#45e0ac;box-shadow:0 0 12px #45e0ac}
-#aircraft3d{height:300px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#326184 0,#173653 48%,#091a2d 100%)}#aircraft3d iframe{display:block;width:100%;height:100%;border:0;transform-origin:50% 50%;will-change:transform;transition:filter .5s ease}
-#aircraft3d.state-flying iframe{animation:simFly 4s ease-in-out infinite}
-#aircraft3d.state-ground iframe{animation:none;transform:translate(0,0) rotate(0);filter:brightness(.82)}
-#aircraft3d.state-taxi iframe{animation:simTaxi 2.5s ease-in-out infinite}
-#aircraft3d.state-takeoff iframe{animation:simTakeoff 3.2s ease-in-out infinite}
-#aircraft3d.state-landing iframe{animation:simLanding 3.2s ease-in-out infinite}
-#aircraft3d.state-stall iframe{animation:simStall 1.8s ease-in-out infinite}
-@keyframes simFly{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}}
-@keyframes simTaxi{0%,100%{transform:translate3d(-12px,0,0)}50%{transform:translate3d(12px,0,0)}}
-@keyframes simTakeoff{0%{transform:translate3d(0,10px,0) rotate(0)}65%,100%{transform:translate3d(0,-22px,0) rotate(-3deg)}}
-@keyframes simLanding{0%{transform:translate3d(0,-20px,0) rotate(-3deg)}70%,100%{transform:translate3d(0,8px,0) rotate(1deg)}}
-@keyframes simStall{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,12px,0) rotate(5deg)}}
+#aircraft3d{height:300px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#326184 0,#173653 48%,#091a2d 100%)}
+#aircraft3d iframe{position:relative;z-index:1;display:block;width:100%;height:100%;border:0;transform:none!important;animation:none!important;filter:none;will-change:auto}
+#aircraft3d:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(165deg,transparent 0 32px,#d9efff24 33px 35px,transparent 36px 70px);transform:translateX(-35%);transition:opacity .3s}
+#aircraft3d:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:-40%;height:65%;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent,#071321 65%),repeating-linear-gradient(90deg,transparent 0 11%,#eaf6ff99 11.2% 11.7%,transparent 12% 22%);transform:perspective(180px) rotateX(55deg);transform-origin:bottom;transition:opacity .3s}
+#aircraft3d.state-flying:before{opacity:.55;animation:cloudDrift 7s linear infinite}
+#aircraft3d.state-ground:after{opacity:.8}
+#aircraft3d.state-taxi:after{opacity:.8;animation:runwayTaxi 4s linear infinite}
+#aircraft3d.state-takeoff:after{opacity:.9;animation:runwayTakeoff 3.4s ease-in-out infinite}
+#aircraft3d.state-landing:after{opacity:.95;animation:runwayLanding 4s ease-in-out infinite}
+#aircraft3d.state-stall:before{opacity:.35;animation:cloudDrift 3s linear infinite}
+@keyframes cloudDrift{from{background-position:0 0;transform:translateX(-35%)}to{background-position:0 180px;transform:translateX(35%)}}
+@keyframes runwayTaxi{from{background-position:0 0;transform:perspective(180px) rotateX(55deg) translateY(0)}to{background-position:0 120px;transform:perspective(180px) rotateX(55deg) translateY(0)}}
+@keyframes runwayTakeoff{0%,100%{transform:perspective(180px) rotateX(55deg) translateY(10%);opacity:.65}70%{transform:perspective(180px) rotateX(55deg) translateY(65%);opacity:0}}
+@keyframes runwayLanding{0%{transform:perspective(180px) rotateX(55deg) translateY(65%);opacity:0}65%,100%{transform:perspective(180px) rotateX(55deg) translateY(0);opacity:.95}}
 .model-credit{padding:9px 13px;border-top:1px solid #ffffff17;color:#9fb7cb;font-size:.73rem;text-align:center}
 .model-credit a{color:#83dce8;text-decoration:underline;font-weight:800}
 .sim-controls{padding:13px}.plane-search{display:flex;align-items:center;gap:8px;background:#071727;border:1px solid #34516d;border-radius:11px;padding:5px 6px 5px 11px}.plane-search span{color:#79dce8}.plane-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:.87rem}.plane-search button{border:0;border-radius:8px;padding:9px 12px;background:#72dce8;color:#062035;font-weight:900;font-size:.72rem}.state-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}.state-row label{color:#9db6cc;font-size:.68rem;letter-spacing:.1em;font-weight:800}.state-row select{max-width:58%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:8px;font:inherit;font-size:.8rem}.sim-hint{text-align:center;color:#8ca8c1;font-size:.68rem;margin-top:10px}
@@ -53,7 +55,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
     <div class="state-row"><label for="flightState">AIRCRAFT STATE</label><select id="flightState"><option value="flying">Flying</option><option value="ground">On ground</option><option value="taxi">Taxi</option><option value="takeoff">Takeoff</option><option value="landing">Landing</option><option value="stall">Stall demonstration</option></select></div>
     <div class="sim-hint">Drag to rotate · Pinch or scroll to zoom · Choose a state to change the aircraft attitude and scene</div>
   </div>
-  <div class="model-credit">3D aircraft model published by <a href="https://mint.gg/pl/darmowe-modele-3d/samolot-pasazerski" target="_blank" rel="noopener">Mint — Commercial Passenger Airliner</a> · CC0 1.0</div>
 </div></div>
 <section id="rules"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Community standards</div><h2>Mad Airport Rules</h2><p>Everyone is expected to follow these rules in the server and during matches.</p></div></div><div class="rule-list">
 <div class="rule"><div class="n">01</div><div><strong>Be respectful</strong><p>No harassment, bullying, hate speech, threats or targeting other members.</p></div></div>
@@ -97,7 +98,6 @@ function applyFlightState(state){
   const validStates=['flying','ground','taxi','takeoff','landing','stall'];
   const nextState=validStates.includes(state)?state:'flying';
   viewer.classList.remove('state-flying','state-ground','state-taxi','state-takeoff','state-landing','state-stall');
-  void viewer.offsetWidth;
   viewer.classList.add('state-'+nextState);
   stateSelect.value=nextState;
   statusText.textContent=labels[nextState];
