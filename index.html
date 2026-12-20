@@ -21,20 +21,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 .sim-panel{min-width:0;border:1px solid #31506d;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#122d48,#071525);box-shadow:0 22px 60px #0005}
 .sim-top{height:42px;padding:0 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #ffffff17;color:#c5d9eb;font-size:.67rem;letter-spacing:.11em}.sim-top #simStatusText{margin-left:auto;color:#7ee7d2;font-weight:900}.live-dot{width:7px;height:7px;border-radius:50%;background:#45e0ac;box-shadow:0 0 12px #45e0ac}
-#aircraft3d{height:300px;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#326184 0,#173653 48%,#091a2d 100%)}
-#aircraft3d iframe{position:relative;z-index:1;display:block;width:100%;height:100%;border:0;transform:none!important;animation:none!important;filter:none;will-change:auto}
-#aircraft3d:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(165deg,transparent 0 32px,#d9efff24 33px 35px,transparent 36px 70px);transform:translateX(-35%);transition:opacity .3s}
-#aircraft3d:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:-40%;height:65%;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent,#071321 65%),repeating-linear-gradient(90deg,transparent 0 11%,#eaf6ff99 11.2% 11.7%,transparent 12% 22%);transform:perspective(180px) rotateX(55deg);transform-origin:bottom;transition:opacity .3s}
-#aircraft3d.state-flying:before{opacity:.55;animation:cloudDrift 7s linear infinite}
-#aircraft3d.state-ground:after{opacity:.8}
-#aircraft3d.state-taxi:after{opacity:.8;animation:runwayTaxi 4s linear infinite}
-#aircraft3d.state-takeoff:after{opacity:.9;animation:runwayTakeoff 3.4s ease-in-out infinite}
-#aircraft3d.state-landing:after{opacity:.95;animation:runwayLanding 4s ease-in-out infinite}
-#aircraft3d.state-stall:before{opacity:.35;animation:cloudDrift 3s linear infinite}
-@keyframes cloudDrift{from{background-position:0 0;transform:translateX(-35%)}to{background-position:0 180px;transform:translateX(35%)}}
-@keyframes runwayTaxi{from{background-position:0 0;transform:perspective(180px) rotateX(55deg) translateY(0)}to{background-position:0 120px;transform:perspective(180px) rotateX(55deg) translateY(0)}}
-@keyframes runwayTakeoff{0%,100%{transform:perspective(180px) rotateX(55deg) translateY(10%);opacity:.65}70%{transform:perspective(180px) rotateX(55deg) translateY(65%);opacity:0}}
-@keyframes runwayLanding{0%{transform:perspective(180px) rotateX(55deg) translateY(65%);opacity:0}65%,100%{transform:perspective(180px) rotateX(55deg) translateY(0);opacity:.95}}
+#aircraft3d{height:300px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#47799a 0,#1b3d5c 52%,#07182b 100%);touch-action:pan-y}
+#flightCanvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
+.sim-overlay{position:absolute;left:12px;bottom:9px;color:#d5e8f8a8;font-size:9px;letter-spacing:.13em;pointer-events:none;text-shadow:0 1px 4px #000}
 .model-credit{padding:9px 13px;border-top:1px solid #ffffff17;color:#9fb7cb;font-size:.73rem;text-align:center}
 .model-credit a{color:#83dce8;text-decoration:underline;font-weight:800}
 .sim-controls{padding:13px}.plane-search{display:flex;align-items:center;gap:8px;background:#071727;border:1px solid #34516d;border-radius:11px;padding:5px 6px 5px 11px}.plane-search span{color:#79dce8}.plane-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:.87rem}.plane-search button{border:0;border-radius:8px;padding:9px 12px;background:#72dce8;color:#062035;font-weight:900;font-size:.72rem}.state-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}.state-row label{color:#9db6cc;font-size:.68rem;letter-spacing:.1em;font-weight:800}.state-row select{max-width:58%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:8px;font:inherit;font-size:.8rem}.sim-hint{text-align:center;color:#8ca8c1;font-size:.68rem;margin-top:10px}
@@ -48,8 +37,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="wrap hero"><div><div class="eyebrow">Mad Airport • Community Hub</div><h1>Fly smart.<br><span>Play fair.</span></h1><p>Welcome to MADR — the official home for Mad Airport community rules, aviation discovery and helpful search tools. Keep the skies friendly for everyone.</p><div class="actions"><a class="btn primary" href="#rules">Read the rules ↓</a><a class="btn" href="https://discord.gg/WBRjWgzCtf" target="_blank" rel="noopener">Join Discord ↗</a></div></div>
 <div class="sim-panel">
   <div class="sim-top"><span class="live-dot"></span><b>MADR 3D FLIGHT DECK</b><span id="simStatusText">AIRBORNE</span></div>
-  <div id="aircraft3d" class="state-flying" aria-label="Interactive Boeing 777-300ER 3D aircraft viewer"><iframe title="Boeing 777-300ER interactive 3D model" src="https://sketchfab.com/models/322e7961d2024bba834887878d2d49a2/embed?autostart=1&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_controls=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe></div>
-  <div class="model-credit">3D model: <a href="https://sketchfab.com/3d-models/boeing-777-300er-model-322e7961d2024bba834887878d2d49a2" target="_blank" rel="noopener">“Boeing 777-300ER Model” by hakai315</a> (model by Hikami3150) · Sketchfab · CC Attribution. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+  <div id="aircraft3d" class="state-flying" aria-label="Animated interactive metallic 3D passenger aircraft"><canvas id="flightCanvas" aria-label="3D aircraft animation"></canvas><div class="sim-overlay" id="simOverlay">METALLIC 3D AIRCRAFT · LIVE SIMULATION</div></div>
   <div class="sim-controls">
     <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777" placeholder="Type an aircraft…"><datalist id="planeChoices"><option>Boeing 737</option><option>Boeing 747</option><option>Boeing 777</option><option>Boeing 787</option><option>Airbus A320</option><option>Airbus A330</option><option>Airbus A350</option><option>Airbus A380</option><option>Concorde</option></datalist><button id="changePlane">LOAD</button></label>
     <div class="state-row"><label for="flightState">AIRCRAFT STATE</label><select id="flightState"><option value="flying">Flying</option><option value="ground">On ground</option><option value="taxi">Taxi</option><option value="takeoff">Takeoff</option><option value="landing">Landing</option><option value="stall">Stall demonstration</option></select></div>
@@ -88,32 +76,80 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
 
-<script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const statusText=document.getElementById('simStatusText');
 const planeInput=document.getElementById('planeInput');
 const stateSelect=document.getElementById('flightState');
 const viewer=document.getElementById('aircraft3d');
+const canvas=document.getElementById('flightCanvas');
 const labels={flying:'AIRBORNE',ground:'ON GROUND',taxi:'TAXIING',takeoff:'TAKEOFF',landing:'LANDING',stall:'STALL DEMO'};
-function applyFlightState(state){
-  const validStates=['flying','ground','taxi','takeoff','landing','stall'];
-  const nextState=validStates.includes(state)?state:'flying';
-  viewer.classList.remove('state-flying','state-ground','state-taxi','state-takeoff','state-landing','state-stall');
-  viewer.classList.add('state-'+nextState);
-  stateSelect.value=nextState;
-  statusText.textContent=labels[nextState];
+const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x173653,34,95);
+const camera=new THREE.PerspectiveCamera(34,1,.1,160); camera.position.set(15,9,18);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); renderer.setPixelRatio(Math.min(devicePixelRatio||1,2)); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.25;
+scene.add(new THREE.HemisphereLight(0xd9efff,0x17263a,2.1));
+const sun=new THREE.DirectionalLight(0xffffff,3.2);sun.position.set(-8,15,9);scene.add(sun);
+const fill=new THREE.DirectionalLight(0x6bc9ff,1.3);fill.position.set(9,3,-10);scene.add(fill);
+const plane=new THREE.Group();scene.add(plane);
+const metal=new THREE.MeshStandardMaterial({color:0xc5d2dc,metalness:.88,roughness:.24});
+const darkMetal=new THREE.MeshStandardMaterial({color:0x34495a,metalness:.8,roughness:.3});
+const glass=new THREE.MeshStandardMaterial({color:0x071a2a,metalness:.35,roughness:.16});
+const rubber=new THREE.MeshStandardMaterial({color:0x101820,roughness:.9});
+const blue=new THREE.MeshStandardMaterial({color:0x126a9c,metalness:.65,roughness:.25});
+function mesh(g,m,parent=plane){const o=new THREE.Mesh(g,m);parent.add(o);return o}
+const profile=[new THREE.Vector2(0,-6.4),new THREE.Vector2(.28,-6.1),new THREE.Vector2(.43,-5.5),new THREE.Vector2(.56,-3.8),new THREE.Vector2(.7,-1),new THREE.Vector2(.76,1.7),new THREE.Vector2(.65,4.3),new THREE.Vector2(.43,5.5),new THREE.Vector2(.18,6.15),new THREE.Vector2(0,6.4)];
+const body=mesh(new THREE.LatheGeometry(profile,40),metal);body.rotation.x=Math.PI/2;
+const wingShape=new THREE.Shape();wingShape.moveTo(-9.2,-1.3);wingShape.lineTo(-8.8,-2.2);wingShape.lineTo(-1.1,-.15);wingShape.lineTo(1.1,-.15);wingShape.lineTo(8.8,-2.2);wingShape.lineTo(9.2,-1.3);wingShape.lineTo(2.1,1.2);wingShape.lineTo(-2.1,1.2);wingShape.closePath();
+const wings=mesh(new THREE.ShapeGeometry(wingShape),metal);wings.rotation.x=-Math.PI/2;wings.position.y=-.08;
+const tailShape=new THREE.Shape();tailShape.moveTo(-3.1,-5.1);tailShape.lineTo(-2.5,-6.2);tailShape.lineTo(2.5,-6.2);tailShape.lineTo(3.1,-5.1);tailShape.lineTo(0, -4.3);tailShape.closePath();
+const tail=mesh(new THREE.ShapeGeometry(tailShape),metal);tail.rotation.x=-Math.PI/2;tail.position.y=.05;
+const finShape=new THREE.Shape();finShape.moveTo(0,4.8);finShape.lineTo(0,6.5);finShape.lineTo(1.45,5.9);finShape.lineTo(.7,4.8);finShape.closePath();
+const fin=mesh(new THREE.ShapeGeometry(finShape),blue);fin.position.set(0,.05,0);
+function cylinderBetween(parent,material,r1,r2,length,x,y,z,rotX=Math.PI/2){const o=mesh(new THREE.CylinderGeometry(r1,r2,length,24),material,parent);o.position.set(x,y,z);o.rotation.x=rotX;return o}
+for(const side of [-1,1]){
+ const engine=cylinderBetween(plane,darkMetal,.58,.68,2.1,side*4.1,-.85,.15); 
+ const intake=mesh(new THREE.CylinderGeometry(.48,.48,.05,24),glass);intake.position.set(side*4.1,-.85,1.23);intake.rotation.x=Math.PI/2;
+ const lip=mesh(new THREE.TorusGeometry(.49,.07,10,28),metal);lip.position.copy(intake.position);lip.rotation.x=Math.PI/2;
+ const pylon=mesh(new THREE.BoxGeometry(.28,.72,1.1),metal);pylon.position.set(side*4.1,-.55,-.15);
+ // Main landing gear and nose gear
+ const strut=mesh(new THREE.CylinderGeometry(.07,.09,.9,10),darkMetal);strut.position.set(side*2.1,-.85,-.65);
+ const wheel=mesh(new THREE.CylinderGeometry(.28,.28,.16,18),rubber);wheel.position.set(side*2.1,-1.28,-.65);wheel.rotation.z=Math.PI/2;
 }
-document.getElementById('changePlane').addEventListener('click',()=>{
-  const name=planeInput.value.trim();
-  if(!name)return;
-  if(!/777/i.test(name)){
-    alert('The current detailed 3D model is the Boeing 777-300ER. Other aircraft models are not available yet.');
-    planeInput.value='Boeing 777';
-  }
-  statusText.textContent='BOEING 777-300ER';
-  applyFlightState(stateSelect.value);
-});
-planeInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('changePlane').click()});
+const noseStrut=mesh(new THREE.CylinderGeometry(.06,.08,.7,10),darkMetal);noseStrut.position.set(0,-.75,4.5);
+const noseWheel=mesh(new THREE.CylinderGeometry(.22,.22,.14,18),rubber);noseWheel.position.set(0,-1.1,4.5);noseWheel.rotation.z=Math.PI/2;
+// Cockpit glazing
+const cockpit=mesh(new THREE.SphereGeometry(.49,20,12),glass);cockpit.scale.set(.82,.55,1.3);cockpit.position.set(0,.55,5.05);
+// Cabin windows, two rows of tiny dark windows on each side
+for(const side of [-1,1]) for(let i=0;i<25;i++){const z=3.7-i*.38;const w=mesh(new THREE.SphereGeometry(.055,8,6),glass);w.scale.set(.45,1,1);w.position.set(side*(.67-.08*Math.abs(i-12)/12),.17,z)}
+// Runway and environment
+const ground=mesh(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({color:0x203746,roughness:1}),scene);ground.rotation.x=-Math.PI/2;ground.position.y=-4.5;
+const runway=new THREE.Group();scene.add(runway);
+const asphalt=mesh(new THREE.PlaneGeometry(15,180),new THREE.MeshStandardMaterial({color:0x202b35,roughness:.95}),runway);asphalt.rotation.x=-Math.PI/2;asphalt.position.set(0,-4.42,-42);
+const stripeMat=new THREE.MeshBasicMaterial({color:0xf2f4e8});
+for(let z=-125;z<45;z+=12){const stripe=mesh(new THREE.PlaneGeometry(.32,5),stripeMat,runway);stripe.rotation.x=-Math.PI/2;stripe.position.set(0,-4.39,z)}
+for(const x of [-7.1,7.1]){const edge=mesh(new THREE.BoxGeometry(.12,.04,180),stripeMat,runway);edge.position.set(x,-4.37,-42)}
+const clouds=new THREE.Group();scene.add(clouds);
+const cloudMat=new THREE.MeshStandardMaterial({color:0xe4f0f8,transparent:true,opacity:.24,roughness:1});
+for(let i=0;i<14;i++){const cl=new THREE.Group();for(let j=0;j<5;j++){const puff=mesh(new THREE.SphereGeometry(1.1+Math.random()*.7,10,8),cloudMat,cl);puff.position.set(j*1.4-2.8,Math.random()*1.2,0)}cl.position.set((Math.random()-.5)*48,4+Math.random()*9,-45-Math.random()*35);clouds.add(cl)}
+let state='flying',start=performance.now(),yaw=.0,pitch=0,drag=false,lastX=0,lastY=0,camYaw=.7,camPitch=.35,zoom=1;
+function applyFlightState(next){state=['flying','ground','taxi','takeoff','landing','stall'].includes(next)?next:'flying';start=performance.now();viewer.className='state-'+state;stateSelect.value=state;statusText.textContent=labels[state]}
 stateSelect.addEventListener('change',()=>applyFlightState(stateSelect.value));
-applyFlightState(stateSelect.value||'flying');
-</script>
+document.getElementById('changePlane').addEventListener('click',()=>{const name=planeInput.value.trim();if(!name)return; if(!/777/i.test(name)){alert('This interactive 3D model is currently a Boeing 777-300ER.');planeInput.value='Boeing 777';}statusText.textContent='BOEING 777-300ER';applyFlightState(stateSelect.value)});
+planeInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('changePlane').click()});
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;camYaw-=(e.clientX-lastX)*.008;camPitch=Math.max(-.3,Math.min(1.15,camPitch+(e.clientY-lastY)*.006));lastX=e.clientX;lastY=e.clientY});
+canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.65,zoom+e.deltaY*.001))},{passive:false});
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),elapsed=(performance.now()-start)/1000;plane.position.set(0,0,0);plane.rotation.set(0,0,0);runway.position.z=0;clouds.visible=true;
+ if(state==='flying'){plane.position.y=1.1+Math.sin(t*.7)*.08;plane.rotation.z=Math.sin(t*.32)*.012;clouds.children.forEach((c,i)=>c.position.x+=Math.sin(t*.12+i)*.003)}
+ if(state==='ground'){plane.position.y=0;clouds.visible=false}
+ if(state==='taxi'){const phase=(elapsed%5)/5;runway.position.z=(phase*48)%12;plane.position.x=Math.sin(elapsed*1.25)*.12}
+ if(state==='takeoff'){const p=(elapsed%7)/7;plane.position.y=-.1+Math.max(0,(p-.18)/.82)*2.8;plane.position.z=0;plane.rotation.x=p<.42?-.22*(p/.42):-.22*(1-(p-.42)/.58);runway.position.z=(p*150)%12;clouds.visible=p>.5}
+ if(state==='landing'){const p=(elapsed%8)/8;plane.position.y=p<.72?2.2*(1-p/.72):0;plane.rotation.x=p<.72?-.12*(1-p/.72):0;runway.position.z=(p*190)%12;clouds.visible=p<.45}
+ if(state==='stall'){const p=(elapsed%4)/4;plane.position.y=.4+Math.sin(p*Math.PI*2)*.45;plane.rotation.x=-.32+Math.sin(p*Math.PI*2)*.12;plane.rotation.z=Math.sin(p*Math.PI*2)*.07}
+ const r=22/zoom;camera.position.set(Math.sin(camYaw)*r,5+Math.sin(camPitch)*r*.7,Math.cos(camYaw)*r);camera.lookAt(0,0,0);renderer.render(scene,camera)}
+applyFlightState('flying');animate();
+</script>>
 </body></html>
