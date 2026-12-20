@@ -72,9 +72,12 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
 
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const host=document.getElementById('aircraft3d');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x15334f);scene.fog=new THREE.Fog(0x15334f,22,65);
 const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(7,5.2,9);
