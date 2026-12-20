@@ -184,10 +184,20 @@ function startViewer(){
    api.addEventListener('viewerready',function(){
     ready=true;
     api.getNodeMap(function(err,nodes){
-     if(err||!Array.isArray(nodes)){
-      setStatus('MODEL NODES UNAVAILABLE');return;
+     // The Viewer API documents a flattened array; tolerate object-shaped
+     // responses too, and expose the actual failure instead of hiding it.
+     const list=Array.isArray(nodes)?nodes:(nodes&&typeof nodes==='object'?Object.values(nodes):[]);
+     if(err){
+      console.error('Sketchfab getNodeMap failed:',err);
+      setStatus('NODE MAP ERROR');
+      return;
      }
-     const chosen=chooseAircraftNode(nodes);
+     if(!list.length){
+      console.error('Sketchfab returned an empty node map:',nodes);
+      setStatus('EMPTY MODEL NODE MAP');
+      return;
+     }
+     const chosen=chooseAircraftNode(list);
      if(!chosen||typeof api.getMatrix!=='function'||typeof api.setMatrix!=='function'){
       setStatus('AIRCRAFT TRANSFORM UNAVAILABLE');return;
      }
