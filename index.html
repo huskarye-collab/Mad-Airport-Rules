@@ -21,7 +21,19 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 .sim-panel{min-width:0;border:1px solid #31506d;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#122d48,#071525);box-shadow:0 22px 60px #0005}
 .sim-top{height:42px;padding:0 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #ffffff17;color:#c5d9eb;font-size:.67rem;letter-spacing:.11em}.sim-top #simStatusText{margin-left:auto;color:#7ee7d2;font-weight:900}.live-dot{width:7px;height:7px;border-radius:50%;background:#45e0ac;box-shadow:0 0 12px #45e0ac}
-#aircraft3d{height:300px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#326184 0,#173653 48%,#091a2d 100%)}#aircraft3d canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+#aircraft3d{height:300px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#326184 0,#173653 48%,#091a2d 100%)}#aircraft3d canvas,#aircraft3d model-viewer{display:block;width:100%;height:100%;touch-action:pan-y}
+#aircraft3d model-viewer{transform-origin:50% 50%;transition:transform .7s ease}
+#aircraft3d.state-flying model-viewer{animation:simFly 4s ease-in-out infinite}
+#aircraft3d.state-ground model-viewer{transform:translateY(0) rotate(0)}
+#aircraft3d.state-taxi model-viewer{animation:simTaxi 2.5s ease-in-out infinite}
+#aircraft3d.state-takeoff model-viewer{animation:simTakeoff 3.2s ease-in-out infinite}
+#aircraft3d.state-landing model-viewer{animation:simLanding 3.2s ease-in-out infinite}
+#aircraft3d.state-stall model-viewer{animation:simStall 1.8s ease-in-out infinite}
+@keyframes simFly{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes simTaxi{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@keyframes simTakeoff{0%,100%{transform:translateY(5px) rotate(-1deg)}50%{transform:translateY(-9px) rotate(-1deg)}}
+@keyframes simLanding{0%,100%{transform:translateY(-8px) rotate(.5deg)}50%{transform:translateY(5px) rotate(.5deg)}}
+@keyframes simStall{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg) translateY(4px)}}
 .sim-loading{position:absolute;inset:0;display:grid;place-items:center;color:#b7cee3;font-size:.9rem;pointer-events:none;z-index:2}
 .sim-loading{position:absolute;inset:0;display:grid;place-items:center;color:#b7cee3;font-size:.9rem}
 .sim-controls{padding:13px}.plane-search{display:flex;align-items:center;gap:8px;background:#071727;border:1px solid #34516d;border-radius:11px;padding:5px 6px 5px 11px}.plane-search span{color:#79dce8}.plane-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:.87rem}.plane-search button{border:0;border-radius:8px;padding:9px 12px;background:#72dce8;color:#062035;font-weight:900;font-size:.72rem}.state-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}.state-row label{color:#9db6cc;font-size:.68rem;letter-spacing:.1em;font-weight:800}.state-row select{max-width:58%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:8px;font:inherit;font-size:.8rem}.sim-hint{text-align:center;color:#8ca8c1;font-size:.68rem;margin-top:10px}
@@ -74,104 +86,49 @@ document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDef
 function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" crossorigin="anonymous"></script>
 <script>
 (function(){
 const host=document.getElementById('aircraft3d');
-const loading=document.getElementById('simLoading');
 const status=document.getElementById('simStatusText');
-const stateSelect=document.getElementById('flightState');
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x9fc5e5);
-const camera=new THREE.PerspectiveCamera(34,1,.1,150);
-camera.position.set(7.5,4.4,9.5);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-renderer.setClearColor(0x9fc5e5,1);
-host.appendChild(renderer.domElement);
-const controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.dampingFactor=.06;
-controls.minDistance=4.5;
-controls.maxDistance=24;
-controls.target.set(0,0,0);
-scene.add(new THREE.HemisphereLight(0xeaf5ff,0x48515b,2.1));
-const sun=new THREE.DirectionalLight(0xffffff,3.0);sun.position.set(-6,10,8);scene.add(sun);
-const fill=new THREE.DirectionalLight(0xd8eaff,1.4);fill.position.set(6,4,-8);scene.add(fill);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x414951,roughness:.95}));
-floor.rotation.x=-Math.PI/2;floor.position.y=-1.15;scene.add(floor);
-const runway=new THREE.Mesh(new THREE.PlaneGeometry(18,100),new THREE.MeshStandardMaterial({color:0x242b32,roughness:1}));
-runway.rotation.x=-Math.PI/2;runway.position.set(0,-1.13,0);scene.add(runway);
-for(let z=-45;z<48;z+=9){const mark=new THREE.Mesh(new THREE.PlaneGeometry(.28,4.5),new THREE.MeshBasicMaterial({color:0xe9edf0}));mark.rotation.x=-Math.PI/2;mark.position.set(0,-1.11,z);scene.add(mark);}
-const flightGroup=new THREE.Group();scene.add(flightGroup);
-let aircraft=null,mode='flying',time=0,baseY=.65;
+const selector=document.getElementById('flightState');
+const viewer=document.createElement('model-viewer');
+viewer.setAttribute('src','https://cdn.mint.gg/owned-artifacts/2f90c9ea2438df6de3852745948e02bdd1d4df1a662cb8b12c14a043eb5fc2cc');
+viewer.setAttribute('alt','Realistic passenger airliner 3D model');
+viewer.setAttribute('camera-controls','');
+viewer.setAttribute('touch-action','pan-y');
+viewer.setAttribute('shadow-intensity','1.1');
+viewer.setAttribute('exposure','1.05');
+viewer.setAttribute('camera-orbit','35deg 72deg 3.4m');
+viewer.setAttribute('field-of-view','30deg');
+viewer.setAttribute('interaction-prompt','none');
+viewer.style.cssText='display:block;width:100%;height:100%;background:linear-gradient(#91b8d8,#d7e5ed);--poster-color:transparent;';
+host.replaceChildren(viewer);
 const labels={flying:'AIRBORNE',ground:'ON GROUND',taxi:'TAXIING',takeoff:'TAKEOFF',landing:'LANDING',stall:'STALL DEMO'};
-function setMode(next){mode=next;status.textContent=labels[next]||'AIRBORNE';}
-function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}
-new ResizeObserver(resize).observe(host);resize();
-const loader=new THREE.GLTFLoader();
-loader.load('https://cdn.mint.gg/owned-artifacts/2aec7468a17e752bf20ede7db7c9fcda335983dc9f6edff7aadde9168c19df24',
-gltf=>{
-  aircraft=gltf.scene;
-  aircraft.rotation.set(0,0,0);
-  const box=new THREE.Box3().setFromObject(aircraft);
-  const size=box.getSize(new THREE.Vector3());
-  const center=box.getCenter(new THREE.Vector3());
-  aircraft.position.sub(center);
-  const longest=Math.max(size.x,size.y,size.z);
-  aircraft.scale.setScalar(6.8/longest);
-  flightGroup.add(aircraft);
-  loading.remove();
-  controls.target.set(0,0,0);
-  camera.position.set(7.5,4.4,9.5);
-  controls.update();
-},undefined,error=>{
-  loading.textContent='Detailed aircraft model could not load. Please refresh and check your connection.';
-  console.error('MADR aircraft load error',error);
-});
-function animate(){
- requestAnimationFrame(animate);time+=.016;
- if(aircraft){
-  flightGroup.position.set(0,baseY,0);
-  flightGroup.rotation.set(0,0,0);
-  if(mode==='flying'){
-   flightGroup.position.y=baseY+Math.sin(time*1.3)*.07;
-   flightGroup.rotation.z=Math.sin(time*.7)*.025;
-   flightGroup.rotation.y=Math.sin(time*.22)*.025;
-  }else if(mode==='ground'){
-   flightGroup.position.y=-.55;
-  }else if(mode==='taxi'){
-   flightGroup.position.y=-.42;
-   flightGroup.position.z=Math.sin(time*1.2)*.32;
-   flightGroup.rotation.y=Math.sin(time*1.2)*.025;
-  }else if(mode==='takeoff'){
-   const p=(time%5)/5;
-   flightGroup.position.y=-.55+p*1.8;
-   flightGroup.rotation.x=.18;
-  }else if(mode==='landing'){
-   const p=(time%5)/5;
-   flightGroup.position.y=1.25-p*1.8;
-   flightGroup.rotation.x=.045;
-  }else if(mode==='stall'){
-   flightGroup.position.y=baseY+Math.sin(time*2)*.12-(Math.sin(time*1.1)>0?Math.sin(time*1.1)*.24:0);
-   flightGroup.rotation.x=.22+Math.sin(time*1.7)*.08;
-   flightGroup.rotation.z=Math.sin(time*1.5)*.12;
-  }
- }
- controls.update();renderer.render(scene,camera);
+function setState(state){
+ host.classList.remove('state-flying','state-ground','state-taxi','state-takeoff','state-landing','state-stall');
+ host.classList.add('state-'+state);
+ status.textContent=labels[state]||'AIRBORNE';
+ const pitch={flying:0,ground:0,taxi:0,takeoff:-9,landing:5,stall:18};
+ viewer.orientation=pitch[state]+'deg 0deg 0deg';
+ viewer.cameraOrbit=state==='ground'?'35deg 78deg 3.4m':'35deg 72deg 3.4m';
 }
-animate();
+selector.addEventListener('change',()=>setState(selector.value));
 document.getElementById('changePlane').addEventListener('click',()=>{
  const name=document.getElementById('planeInput').value.trim();
  if(!name)return;
- if(!/777|airbus|boeing|airliner/i.test(name))return;
- status.textContent=(name+' • GENERIC AIRLINER').toUpperCase();
+ if(!/airbus|boeing|airliner|777|737|a320|a380/i.test(name)){
+   alert('Enter a passenger aircraft name.');
+   return;
+ }
+ status.textContent='PASSENGER AIRLINER MODEL';
 });
-document.getElementById('planeInput').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('changePlane').click();});
-stateSelect.addEventListener('change',()=>setMode(stateSelect.value));
-setMode(stateSelect.value);
+document.getElementById('planeInput').addEventListener('keydown',e=>{
+ if(e.key==='Enter')document.getElementById('changePlane').click();
+});
+viewer.addEventListener('load',()=>{const l=document.getElementById('simLoading');if(l)l.remove();});
+viewer.addEventListener('error',()=>{const l=document.getElementById('simLoading');if(l)l.textContent='The 3D aircraft could not load. Please refresh.';});
+setState(selector.value||'flying');
 })();
 </script>
 </body></html>
