@@ -84,12 +84,12 @@ const loading=document.getElementById('simLoading');
 const status=document.getElementById('simStatusText');
 const stateSelect=document.getElementById('flightState');
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x102b45);
+scene.background=new THREE.Color(0x9fc5e5);
 const camera=new THREE.PerspectiveCamera(34,1,.1,150);
 camera.position.set(7.5,4.4,9.5);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-renderer.setClearColor(0x102b45,1);
+renderer.setClearColor(0x9fc5e5,1);
 host.appendChild(renderer.domElement);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
@@ -100,7 +100,7 @@ controls.target.set(0,0,0);
 scene.add(new THREE.HemisphereLight(0xeaf5ff,0x48515b,2.1));
 const sun=new THREE.DirectionalLight(0xffffff,3.0);sun.position.set(-6,10,8);scene.add(sun);
 const fill=new THREE.DirectionalLight(0xd8eaff,1.4);fill.position.set(6,4,-8);scene.add(fill);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x303b45,roughness:.95}));
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x414951,roughness:.95}));
 floor.rotation.x=-Math.PI/2;floor.position.y=-1.15;scene.add(floor);
 const runway=new THREE.Mesh(new THREE.PlaneGeometry(18,100),new THREE.MeshStandardMaterial({color:0x242b32,roughness:1}));
 runway.rotation.x=-Math.PI/2;runway.position.set(0,-1.13,0);scene.add(runway);
@@ -112,10 +112,10 @@ function setMode(next){mode=next;status.textContent=labels[next]||'AIRBORNE';}
 function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}
 new ResizeObserver(resize).observe(host);resize();
 const loader=new THREE.GLTFLoader();
-loader.load('https://www.innerscene.com/api/library/wide-body-airliner-0560b943/download',
+loader.load('https://cdn.mint.gg/owned-artifacts/2aec7468a17e752bf20ede7db7c9fcda335983dc9f6edff7aadde9168c19df24',
 gltf=>{
   aircraft=gltf.scene;
-  aircraft.rotation.x=-Math.PI/2;
+  aircraft.rotation.set(0,0,0);
   const box=new THREE.Box3().setFromObject(aircraft);
   const size=box.getSize(new THREE.Vector3());
   const center=box.getCenter(new THREE.Vector3());
