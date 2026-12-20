@@ -145,10 +145,10 @@ const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),elapsed=(performance.now()-start)/1000;plane.position.set(0,0,0);plane.rotation.set(0,0,0);runway.position.z=0;clouds.visible=true;
  if(state==='flying'){plane.position.y=1.1+Math.sin(t*.7)*.08;plane.rotation.z=Math.sin(t*.32)*.012;clouds.children.forEach((c,i)=>c.position.x+=Math.sin(t*.12+i)*.003)}
  if(state==='ground'){plane.position.y=0;clouds.visible=false}
- if(state==='taxi'){const phase=(elapsed%5)/5;runway.position.z=(phase*48)%12;plane.position.x=Math.sin(elapsed*1.25)*.12}
- if(state==='takeoff'){const p=(elapsed%7)/7;plane.position.y=-.1+Math.max(0,(p-.18)/.82)*2.8;plane.position.z=0;plane.rotation.x=p<.42?-.22*(p/.42):-.22*(1-(p-.42)/.58);runway.position.z=(p*150)%12;clouds.visible=p>.5}
- if(state==='landing'){const p=(elapsed%8)/8;plane.position.y=p<.72?2.2*(1-p/.72):0;plane.rotation.x=p<.72?-.12*(1-p/.72):0;runway.position.z=(p*190)%12;clouds.visible=p<.45}
- if(state==='stall'){const p=(elapsed%4)/4;plane.position.y=.4+Math.sin(p*Math.PI*2)*.45;plane.rotation.x=-.32+Math.sin(p*Math.PI*2)*.12;plane.rotation.z=Math.sin(p*Math.PI*2)*.07}
+ if(state==='taxi'){const phase=elapsed%5;runway.position.z=-(phase*2.4);plane.position.x=Math.sin(elapsed*1.25)*.035}
+ if(state==='takeoff'){const p=Math.min(1,elapsed/7);const climb=Math.max(0,(p-.18)/.82);plane.position.y=-.1+climb*2.8;plane.position.z=0;plane.rotation.x=-.22*Math.min(1,p/.42);runway.position.z=-(p*16);clouds.visible=p>.5;if(p>=1)applyFlightState('flying')}
+ if(state==='landing'){const p=Math.min(1,elapsed/8);const approach=Math.max(0,1-p/.78);plane.position.y=2.2*approach;plane.rotation.x=-.12*approach;runway.position.z=-(p*18);clouds.visible=p<.45;if(p>=1)applyFlightState('ground')}
+ if(state==='stall'){const p=elapsed;plane.position.y=.4+Math.sin(p*1.55)*.45;plane.rotation.x=-.32+Math.sin(p*1.55)*.12;plane.rotation.z=Math.sin(p*1.55)*.07}
  const r=22/zoom;camera.position.set(Math.sin(camYaw)*r,5+Math.sin(camPitch)*r*.7,Math.cos(camYaw)*r);camera.lookAt(0,0,0);renderer.render(scene,camera)}
 applyFlightState('flying');animate();
 </script>>
