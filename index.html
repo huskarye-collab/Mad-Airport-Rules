@@ -197,27 +197,48 @@ function startViewer(){
       setStatus('EMPTY MODEL NODE MAP');
       return;
      }
-     const chosen=chooseAircraftNode(list);
-     if(!chosen||typeof api.getMatrix!=='function'||typeof api.setMatrix!=='function'){
+     if(typeof api.getMatrix!=='function'||typeof api.setMatrix!=='function'){
       setStatus('AIRCRAFT TRANSFORM UNAVAILABLE');return;
      }
-     aircraftNode=chosen.instanceID;
-     api.getMatrix(aircraftNode,function(matrixErr,matrix){
-      // Sketchfab may return a typed array (for example Float32Array),
-      // not a plain JavaScript Array. Normalize either representation.
-      const values=(Array.isArray(matrix)||ArrayBuffer.isView(matrix))?Array.from(matrix):null;
-      if(matrixErr||!values||values.length!==16||!values.every(Number.isFinite)){
-       console.error('Sketchfab getMatrix failed:',matrixErr,matrix);
-       setStatus('AIRCRAFT MATRIX ERROR');
-       return;
-      }
-      baseMatrix=values;
-      const sx=Math.hypot(values[0],values[1],values[2]);
-      const sy=Math.hypot(values[4],values[5],values[6]);
-      const sz=Math.hypot(values[8],values[9],values[10]);
-      unit=Math.max(0.01,(sx+sy+sz)/3);
-      applyState(state);
-     });
+     function loadTransform(instanceID,source){
+      if(instanceID===undefined||instanceID===null){setStatus('AIRCRAFT TRANSFORM UNAVAILABLE');return;}
+      api.getMatrix(instanceID,function(matrixErr,matrix){
+       const values=(Array.isArray(matrix)||ArrayBuffer.isView(matrix))?Array.from(matrix):null;
+       if(matrixErr||!values||values.length!==16||!values.every(Number.isFinite)){
+        console.error('Sketchfab getMatrix failed ('+source+'):',matrixErr,matrix,'node:',instanceID);
+        setStatus('AIRCRAFT MATRIX ERROR');
+        return;
+       }
+       aircraftNode=instanceID;
+       baseMatrix=values;
+       const sx=Math.hypot(values[0],values[1],values[2]);
+       const sy=Math.hypot(values[4],values[5],values[6]);
+       const sz=Math.hypot(values[8],values[9],values[10]);
+       unit=Math.max(0.01,(sx+sy+sz)/3);
+       console.info('MADR aircraft transform ready:',source,instanceID);
+       applyState(state);
+      });
+     }
+     // Some Sketchfab models keep their actual movable root outside getNodeMap.
+     // Try that root first; use the named MatrixTransform as a fallback.
+     const chosen=chooseAircraftNode(list);
+     if(typeof api.getRootMatrixNode==='function'){
+      api.getRootMatrixNode(function(rootErr,rootID){
+       if(!rootErr&&rootID!==undefined&&rootID!==null){
+        loadTransform(rootID,'root matrix node');
+       }else if(chosen){
+        console.warn('Sketchfab root matrix unavailable; using model node:',rootErr);
+        loadTransform(chosen.instanceID,'node map');
+       }else{
+        console.error('No root matrix or aircraft transform node:',rootErr);
+        setStatus('AIRCRAFT TRANSFORM UNAVAILABLE');
+       }
+      });
+     }else if(chosen){
+      loadTransform(chosen.instanceID,'node map');
+     }else{
+      setStatus('AIRCRAFT TRANSFORM UNAVAILABLE');
+     }
     });
    });
    api.start();
