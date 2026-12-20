@@ -85,8 +85,8 @@ const status=document.getElementById('simStatusText');
 const stateSelect=document.getElementById('flightState');
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x102b45);
-const camera=new THREE.PerspectiveCamera(38,1,.1,100);
-camera.position.set(4.6,2.7,6.2);
+const camera=new THREE.PerspectiveCamera(34,1,.1,150);
+camera.position.set(7.5,4.4,9.5);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.setClearColor(0x102b45,1);
@@ -94,37 +94,41 @@ host.appendChild(renderer.domElement);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
 controls.dampingFactor=.06;
-controls.minDistance=2.8;
-controls.maxDistance=13;
+controls.minDistance=4.5;
+controls.maxDistance=24;
 controls.target.set(0,0,0);
-scene.add(new THREE.HemisphereLight(0xd9efff,0x293b4d,1.8));
-const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-4,7,5);scene.add(sun);
-const fill=new THREE.DirectionalLight(0x70d8ff,1.1);fill.position.set(4,2,-5);scene.add(fill);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x18334a,roughness:1}));
-floor.rotation.x=-Math.PI/2;floor.position.y=-1.25;scene.add(floor);
+scene.add(new THREE.HemisphereLight(0xeaf5ff,0x48515b,2.1));
+const sun=new THREE.DirectionalLight(0xffffff,3.0);sun.position.set(-6,10,8);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xd8eaff,1.4);fill.position.set(6,4,-8);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x303b45,roughness:.95}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-1.15;scene.add(floor);
+const runway=new THREE.Mesh(new THREE.PlaneGeometry(18,100),new THREE.MeshStandardMaterial({color:0x242b32,roughness:1}));
+runway.rotation.x=-Math.PI/2;runway.position.set(0,-1.13,0);scene.add(runway);
+for(let z=-45;z<48;z+=9){const mark=new THREE.Mesh(new THREE.PlaneGeometry(.28,4.5),new THREE.MeshBasicMaterial({color:0xe9edf0}));mark.rotation.x=-Math.PI/2;mark.position.set(0,-1.11,z);scene.add(mark);}
 const flightGroup=new THREE.Group();scene.add(flightGroup);
-let aircraft=null,mode='flying',time=0,baseY=.35;
+let aircraft=null,mode='flying',time=0,baseY=.65;
 const labels={flying:'AIRBORNE',ground:'ON GROUND',taxi:'TAXIING',takeoff:'TAKEOFF',landing:'LANDING',stall:'STALL DEMO'};
 function setMode(next){mode=next;status.textContent=labels[next]||'AIRBORNE';}
 function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);}
 new ResizeObserver(resize).observe(host);resize();
 const loader=new THREE.GLTFLoader();
-loader.load('https://cdn.mint.gg/owned-artifacts/2f90c9ea2438df6de3852745948e02bdd1d4df1a662cb8b12c14a043eb5fc2cc',
+loader.load('https://www.innerscene.com/api/library/wide-body-airliner-0560b943/download',
 gltf=>{
   aircraft=gltf.scene;
+  aircraft.rotation.x=-Math.PI/2;
   const box=new THREE.Box3().setFromObject(aircraft);
   const size=box.getSize(new THREE.Vector3());
   const center=box.getCenter(new THREE.Vector3());
   aircraft.position.sub(center);
   const longest=Math.max(size.x,size.y,size.z);
-  aircraft.scale.setScalar(3.6/longest);
+  aircraft.scale.setScalar(6.8/longest);
   flightGroup.add(aircraft);
   loading.remove();
   controls.target.set(0,0,0);
-  camera.position.set(4.4,2.6,6.0);
+  camera.position.set(7.5,4.4,9.5);
   controls.update();
 },undefined,error=>{
-  loading.textContent='Aircraft could not load. Check your internet connection and refresh.';
+  loading.textContent='Detailed aircraft model could not load. Please refresh and check your connection.';
   console.error('MADR aircraft load error',error);
 });
 function animate(){
@@ -137,18 +141,18 @@ function animate(){
    flightGroup.rotation.z=Math.sin(time*.7)*.025;
    flightGroup.rotation.y=Math.sin(time*.22)*.025;
   }else if(mode==='ground'){
-   flightGroup.position.y=-.42;
+   flightGroup.position.y=-.55;
   }else if(mode==='taxi'){
    flightGroup.position.y=-.42;
    flightGroup.position.z=Math.sin(time*1.2)*.32;
    flightGroup.rotation.y=Math.sin(time*1.2)*.025;
   }else if(mode==='takeoff'){
    const p=(time%5)/5;
-   flightGroup.position.y=-.42+p*1.15;
+   flightGroup.position.y=-.55+p*1.8;
    flightGroup.rotation.x=.18;
   }else if(mode==='landing'){
    const p=(time%5)/5;
-   flightGroup.position.y=.72-p*1.14;
+   flightGroup.position.y=1.25-p*1.8;
    flightGroup.rotation.x=.045;
   }else if(mode==='stall'){
    flightGroup.position.y=baseY+Math.sin(time*2)*.12-(Math.sin(time*1.1)>0?Math.sin(time*1.1)*.24:0);
