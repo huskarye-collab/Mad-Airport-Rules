@@ -83,7 +83,7 @@ const statusText=document.getElementById('simStatusText');
 const stateSelect=document.getElementById('flightState');
 const planeInput=document.getElementById('planeInput');
 const labels={flying:'AIRBORNE',ground:'ON GROUND',taxi:'TAXIING',takeoff:'TAKEOFF',landing:'LANDING',stall:'STALL DEMO'};
-let api=null,state='flying',cycle=0,sequence=0,ready=false;
+let api=null,state='flying',cycle=0,sequence=0,ready=false,aircraftNode=null,baseMatrix=null,basePosition=[0,0,0];
 const views={
  flying:[[3.8,2.1,8.4],[5.4,2.8,7.2]],
  ground:[[1.5,.65,9.5]],
@@ -93,18 +93,31 @@ const views={
  stall:[[3.8,2.1,8.4],[6.2,3.5,5.2]]
 };
 function move(position,duration=2){if(api&&ready)api.setCameraLookAt(position,[0,0,0],duration,function(){});}
+function animateAircraft(next,step){
+ if(!api||!ready||!aircraftNode||!baseMatrix)return;
+ const m=baseMatrix.slice(),p=basePosition;
+ let offset=[0,0,0],pitch=0;
+ if(next==='taxi'){offset=[0,0,-(step%2?1.2:0.15)];}
+ if(next==='takeoff'){const t=Math.min(1,(step+1)/3);offset=[0,2.4*t,-2.8*t];pitch=-0.10*t;}
+ if(next==='landing'){const t=Math.min(1,(step+1)/3);offset=[0,2.4*(1-t),-2.8*(1-t)];pitch=0.10*(1-t);}
+ if(next==='flying'){offset=[0,0.22*Math.sin(step*1.2),0];pitch=0.015*Math.sin(step);}
+ if(next==='stall'){offset=[0,-0.5,0];pitch=0.16;}
+ m[12]=p[0]+offset[0];m[13]=p[1]+offset[1];m[14]=p[2]+offset[2];
+ if(typeof api.setMatrix==='function'){api.setMatrix(aircraftNode,m,function(){});}
+ if(pitch&&typeof api.rotate==='function'){api.rotate(aircraftNode,[pitch,1,0,0],{duration:1.2,easing:'easeInOutQuad'},function(){});}
+}
 function playSequence(next,token){
  if(token!==sequence||!api||!ready)return;
  const path=views[next]||views.flying;
  if(next==='flying'||next==='taxi'||next==='stall'){
-  move(path[cycle%path.length],next==='flying'?4:3.2);cycle++;
+  animateAircraft(next,cycle);move(path[cycle%path.length],next==='flying'?4:3.2);cycle++;
   window.setTimeout(()=>playSequence(next,token),next==='flying'?3900:3200);return;
  }
  if(next==='takeoff'||next==='landing'){
   if(cycle>=path.length){applyState(next==='takeoff'?'flying':'ground');return;}
-  move(path[cycle++],3.1);window.setTimeout(()=>playSequence(next,token),3000);return;
+  animateAircraft(next,cycle);move(path[cycle++],3.1);window.setTimeout(()=>playSequence(next,token),3000);return;
  }
- move(path[0],2.5);
+ animateAircraft('ground',0);move(path[0],2.5);
 }
 function applyState(next){
  state=Object.prototype.hasOwnProperty.call(labels,next)?next:'flying';
@@ -128,8 +141,23 @@ function startViewer(){
   success:function(viewerApi){
    api=viewerApi;api.start();
    api.addEventListener('viewerready',function(){
-    ready=true;api.setCameraLookAt([3.8,2.1,8.4],[0,0,0],0,function(){});
-    applyState('flying');
+    ready=true;
+    api.getNodeMap(function(err,nodes){
+     if(!err&&Array.isArray(nodes)){
+      const candidates=nodes.filter(n=>n&&n.type==='MatrixTransform');
+      aircraftNode=(candidates.find(n=>/aircraft|boeing|777|plane|model/i.test(n.name||''))||candidates.find(n=>n.name&&n.name!=='RootNode'))?.instanceID||null;
+      if(aircraftNode!==null){
+       api.getMatrix(aircraftNode,function(matrixErr,matrix){
+        if(!matrixErr&&Array.isArray(matrix)){baseMatrix=matrix.slice();basePosition=[matrix[12]||0,matrix[13]||0,matrix[14]||0];}
+        api.setCameraLookAt([3.8,2.1,8.4],[0,0,0],0,function(){});
+        applyState('flying');
+       });
+       return;
+      }
+     }
+     api.setCameraLookAt([3.8,2.1,8.4],[0,0,0],0,function(){});
+     applyState('flying');
+    });
    });
   },
   error:function(){statusText.textContent='3D VIEWER UNAVAILABLE';}
