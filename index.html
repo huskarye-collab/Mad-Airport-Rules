@@ -203,13 +203,18 @@ function startViewer(){
      }
      aircraftNode=chosen.instanceID;
      api.getMatrix(aircraftNode,function(matrixErr,matrix){
-      if(matrixErr||!Array.isArray(matrix)||matrix.length!==16){
-       setStatus('AIRCRAFT MATRIX UNAVAILABLE');return;
+      // Sketchfab may return a typed array (for example Float32Array),
+      // not a plain JavaScript Array. Normalize either representation.
+      const values=(Array.isArray(matrix)||ArrayBuffer.isView(matrix))?Array.from(matrix):null;
+      if(matrixErr||!values||values.length!==16||!values.every(Number.isFinite)){
+       console.error('Sketchfab getMatrix failed:',matrixErr,matrix);
+       setStatus('AIRCRAFT MATRIX ERROR');
+       return;
       }
-      baseMatrix=matrix.slice();
-      const sx=Math.hypot(matrix[0],matrix[1],matrix[2]);
-      const sy=Math.hypot(matrix[4],matrix[5],matrix[6]);
-      const sz=Math.hypot(matrix[8],matrix[9],matrix[10]);
+      baseMatrix=values;
+      const sx=Math.hypot(values[0],values[1],values[2]);
+      const sy=Math.hypot(values[4],values[5],values[6]);
+      const sz=Math.hypot(values[8],values[9],values[10]);
       unit=Math.max(0.01,(sx+sy+sz)/3);
       applyState(state);
      });
@@ -226,5 +231,5 @@ apiScript.onload=startViewer;
 apiScript.onerror=function(){setStatus('3D VIEWER UNAVAILABLE');};
 document.head.appendChild(apiScript);
 })();
-</script>>
+</script>
 </body></html>
