@@ -20,6 +20,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 @media(max-width:480px){.grid,.gallery{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
 
 .sim-panel{min-width:0;border:1px solid #31506d;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#122d48,#071525);box-shadow:0 22px 60px #0005}
+#aircraft3d{height:360px;position:relative;overflow:hidden;background:linear-gradient(180deg,#65a9dc 0%,#b9d8e9 68%,#e5edf0 100%);isolation:isolate}
+#aircraft3d:before{content:"";position:absolute;z-index:0;left:-12%;right:-12%;bottom:-58%;height:78%;background:repeating-linear-gradient(90deg,#252d35 0 2px,transparent 2px 9%),linear-gradient(#59636d,#202a34);transform:perspective(240px) rotateX(58deg);opacity:0;transition:opacity .45s}
+#aircraft3d:after{content:"";position:absolute;z-index:0;left:50%;bottom:5%;width:3px;height:36%;background:repeating-linear-gradient(to bottom,#fff 0 18px,transparent 18px 34px);transform:perspective(180px) rotateX(48deg);opacity:0;transition:opacity .45s}
+#aircraft3d.state-ground,#aircraft3d.state-taxi,#aircraft3d.state-takeoff,#aircraft3d.state-landing{background:linear-gradient(#8eb9d4 0%,#d9e4e8 60%,#a6afb5 100%)}
+#aircraft3d.state-ground:before,#aircraft3d.state-taxi:before,#aircraft3d.state-takeoff:before,#aircraft3d.state-landing:before,#aircraft3d.state-ground:after,#aircraft3d.state-taxi:after,#aircraft3d.state-takeoff:after,#aircraft3d.state-landing:after{opacity:1}
+#aircraft3d.state-flying,#aircraft3d.state-stall{background:linear-gradient(180deg,#397fb2 0%,#86b9d8 62%,#d7e6ee 100%)}
+#aircraft3d model-viewer{position:relative;z-index:1;display:block;width:100%;height:100%;background:transparent!important;--poster-color:transparent}
+.model-credit{padding:8px 13px;border-top:1px solid #ffffff17;color:#9fb7cb;font-size:.72rem;text-align:center}
+.model-credit a{color:#83dce8;text-decoration:underline;font-weight:800}
 .sim-top{height:42px;padding:0 15px;display:flex;align-items:center;gap:9px;border-bottom:1px solid #ffffff17;color:#c5d9eb;font-size:.67rem;letter-spacing:.11em}.sim-top #simStatusText{margin-left:auto;color:#7ee7d2;font-weight:900}.live-dot{width:7px;height:7px;border-radius:50%;background:#45e0ac;box-shadow:0 0 12px #45e0ac}
 #aircraft3d{height:300px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#326184 0,#173653 48%,#091a2d 100%)}#aircraft3d canvas,#aircraft3d model-viewer{display:block;width:100%;height:100%;touch-action:pan-y}
 #aircraft3d model-viewer{transform-origin:50% 50%;transition:transform .7s ease}
@@ -51,8 +60,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <div class="sim-controls">
     <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777" placeholder="Type an aircraft…"><datalist id="planeChoices"><option>Boeing 737</option><option>Boeing 747</option><option>Boeing 777</option><option>Boeing 787</option><option>Airbus A320</option><option>Airbus A330</option><option>Airbus A350</option><option>Airbus A380</option><option>Concorde</option></datalist><button id="changePlane">LOAD</button></label>
     <div class="state-row"><label for="flightState">AIRCRAFT STATE</label><select id="flightState"><option value="flying">Flying</option><option value="ground">On ground</option><option value="taxi">Taxi</option><option value="takeoff">Takeoff</option><option value="landing">Landing</option><option value="stall">Stall demonstration</option></select></div>
-    <div class="sim-hint">Drag to rotate · Pinch or scroll to zoom · Choose a state to animate the aircraft</div>
+    <div class="sim-hint">Drag to rotate · Pinch or scroll to zoom · Choose a state to change the aircraft attitude and scene</div>
   </div>
+  <div class="model-credit">3D aircraft model published by <a href="https://mint.gg/pl/darmowe-modele-3d/samolot-pasazerski" target="_blank" rel="noopener">Mint — Commercial Passenger Airliner</a> · CC0 1.0</div>
 </div></div>
 <section id="rules"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Community standards</div><h2>Mad Airport Rules</h2><p>Everyone is expected to follow these rules in the server and during matches.</p></div></div><div class="rule-list">
 <div class="rule"><div class="n">01</div><div><strong>Be respectful</strong><p>No harassment, bullying, hate speech, threats or targeting other members.</p></div></div>
@@ -97,11 +107,15 @@ viewer.setAttribute('src','https://cdn.mint.gg/owned-artifacts/2f90c9ea2438df6de
 viewer.setAttribute('alt','Realistic passenger airliner 3D model');
 viewer.setAttribute('camera-controls','');
 viewer.setAttribute('touch-action','pan-y');
-viewer.setAttribute('shadow-intensity','1.1');
-viewer.setAttribute('exposure','1.05');
-viewer.setAttribute('camera-orbit','35deg 72deg 3.4m');
+viewer.setAttribute('shadow-intensity','1.35');
+viewer.setAttribute('exposure','1.15');
+viewer.setAttribute('tone-mapping','neutral');
+viewer.setAttribute('environment-image','neutral');
+viewer.setAttribute('camera-target','0m 0.12m 0m');
+viewer.setAttribute('camera-orbit','35deg 68deg 3.1m');
 viewer.setAttribute('field-of-view','30deg');
 viewer.setAttribute('interaction-prompt','none');
+viewer.setAttribute('auto-rotate-delay','0');
 viewer.style.cssText='display:block;width:100%;height:100%;background:linear-gradient(#91b8d8,#d7e5ed);--poster-color:transparent;';
 host.replaceChildren(viewer);
 const labels={flying:'AIRBORNE',ground:'ON GROUND',taxi:'TAXIING',takeoff:'TAKEOFF',landing:'LANDING',stall:'STALL DEMO'};
@@ -109,9 +123,19 @@ function setState(state){
  host.classList.remove('state-flying','state-ground','state-taxi','state-takeoff','state-landing','state-stall');
  host.classList.add('state-'+state);
  status.textContent=labels[state]||'AIRBORNE';
- const pitch={flying:0,ground:0,taxi:0,takeoff:-9,landing:5,stall:18};
- viewer.orientation=pitch[state]+'deg 0deg 0deg';
- viewer.cameraOrbit=state==='ground'?'35deg 78deg 3.4m':'35deg 72deg 3.4m';
+ // Rotate the aircraft model itself; do not animate the whole viewer canvas.
+ const pitch={flying:0,ground:0,taxi:0,takeoff:-7,landing:4,stall:16};
+ const bank={flying:0,ground:0,taxi:0,takeoff:0,landing:0,stall:5};
+ viewer.setAttribute('orientation',pitch[state]+'deg 0deg '+bank[state]+'deg');
+ const orbits={
+  flying:'35deg 68deg 3.1m',
+  ground:'35deg 78deg 3.1m',
+  taxi:'35deg 75deg 3.1m',
+  takeoff:'35deg 64deg 3.1m',
+  landing:'35deg 72deg 3.1m',
+  stall:'35deg 62deg 3.1m'
+ };
+ viewer.setAttribute('camera-orbit',orbits[state]||orbits.flying);
 }
 selector.addEventListener('change',()=>setState(selector.value));
 document.getElementById('changePlane').addEventListener('click',()=>{
