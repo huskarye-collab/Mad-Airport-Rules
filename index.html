@@ -139,26 +139,32 @@ function startViewer(){
  const client=new Sketchfab(iframe);
  client.init('322e7961d2024bba834887878d2d49a2',{
   success:function(viewerApi){
-   api=viewerApi;api.start();
+   api=viewerApi;
+   // Register viewerready BEFORE starting the renderer so the event cannot be missed.
    api.addEventListener('viewerready',function(){
     ready=true;
     api.getNodeMap(function(err,nodes){
-     if(!err&&Array.isArray(nodes)){
-      const candidates=nodes.filter(n=>n&&n.type==='MatrixTransform');
-      aircraftNode=(candidates.find(n=>/aircraft|boeing|777|plane|model/i.test(n.name||''))||candidates.find(n=>n.name&&n.name!=='RootNode'))?.instanceID||null;
-      if(aircraftNode!==null){
+     const list=Array.isArray(nodes)?nodes:(nodes&&typeof nodes==='object'?Object.values(nodes):[]);
+     if(!err&&list.length){
+      const candidates=list.filter(n=>n&&n.type==='MatrixTransform');
+      const chosen=candidates.find(n=>/aircraft|boeing|777|plane|model/i.test(n.name||''))||
+                    candidates.find(n=>n.name&&n.name!=='RootNode');
+      aircraftNode=chosen?chosen.instanceID:null;
+      if(aircraftNode!==null&&typeof api.getMatrix==='function'){
        api.getMatrix(aircraftNode,function(matrixErr,matrix){
-        if(!matrixErr&&Array.isArray(matrix)){baseMatrix=matrix.slice();basePosition=[matrix[12]||0,matrix[13]||0,matrix[14]||0];}
-        api.setCameraLookAt([3.8,2.1,8.4],[0,0,0],0,function(){});
-        applyState('flying');
+        if(!matrixErr&&Array.isArray(matrix)){
+         baseMatrix=matrix.slice();
+         basePosition=[matrix[12]||0,matrix[13]||0,matrix[14]||0];
+        }
+        applyState(state);
        });
        return;
       }
      }
-     api.setCameraLookAt([3.8,2.1,8.4],[0,0,0],0,function(){});
-     applyState('flying');
+     applyState(state);
     });
    });
+   api.start();
   },
   error:function(){statusText.textContent='3D VIEWER UNAVAILABLE';}
  });
