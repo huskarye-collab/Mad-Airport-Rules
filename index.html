@@ -175,13 +175,42 @@ async function loadAirlineLogo(name,img){
  const fallback=img.parentElement.querySelector('.airline-fallback');
  const showFallback=()=>{img.style.visibility='hidden';fallback.hidden=false;};
  const showImage=()=>{img.style.visibility='visible';fallback.hidden=true;};
+ const candidates=[];
+ let candidateIndex=0;
  img.onload=showImage;
  img.onerror=()=>tryNext();
- // User-supplied transparent local logo assets take priority.
- if(name==='Air Belgium'){img.src='./assets/airlines/air-belgium.svg';return;}
- if(name==='Air Cairo'){img.src='./assets/airlines/air-cairo.png';return;}
- const catalogAliases={
-  'Airlink':['Airlink (SAA)'],'American Eagle':['Envoy Air as American Eagle'],
+
+ // Custom files supplied for these two airlines.
+ if(name==='Air Belgium'){candidates.push('./assets/airlines/air-belgium.svg');}
+ if(name==='Air Cairo'){candidates.push('./assets/airlines/air-cairo.png');}
+
+ // IATA codes let the catalog resolve alternate names and operating brands.
+ const iataCodes={
+  'Air Belgium':'KF','Air Cairo':'SM','Air Seychelles':'HM','AirAsia X':'D7','Aircalin':'SB',
+  'Airlink':'4Z','American Eagle':'MQ','ANA Wings':'EH','Arik Air':'W3','Arkia':'IZ',
+  'Asky Airlines':'KP','Aurigny':'GR','Batik Air':'ID','Biman Bangladesh':'BG','Blue Air':'0B',
+  'CAL Cargo Airlines':'5C','Cape Air':'9K','Caribbean Airlines':'BW','CemAir':'5Z',
+  'Corsair International':'SS','Croatia Airlines':'OU','Czech Airlines':'OK','DAT':'DX',
+  'Discover Airlines':'4Y','Donghai Airlines':'DZ','Drukair':'KB','Eastern Airways':'T3',
+  'Edelweiss Air':'WK','Enter Air':'E4','FlyArystan':'FS','Hong Kong Airlines':'HX','JetBlue':'B6',
+  'Kulula':'MN','LAM Mozambique':'TM','Lao Airlines':'QV','Loganair':'LM',
+  'MIAT Mongolian Airlines':'OM','Mokulele Airlines':'MW','Norse Atlantic Airways':'Z0',
+  'PLAY':'OG','Precision Air':'PW','Royal Jordanian':'RJ','SAS Scandinavian Airlines':'SK',
+  'Skymark Airlines':'BC','Smartwings':'QS','Sun Country Airlines':'SY','SunExpress':'XQ',
+  'Ukraine International Airlines':'PS','ZIPAIR Tokyo':'ZG','Air Nostrum':'YW','Air Senegal':'HC',
+  'Air Vanuatu':'NF','Alliance Airlines':'QQ','Amaszonas':'Z8','Andes Lineas Aereas':'OY',
+  'Azimuth Airlines':'A4','Badr Airlines':'J4','Berniq Airways':'NB','Carpatair':'V3',
+  'Chair Airlines':'GM','Conviasa':'V0','Daallo Airlines':'D3','Eagle Air':'H7',
+  'Edelweiss':'WK','Fastjet':'FN','FlySafair':'FA','Freebird Airlines':'FH',
+  'German Airways':'ZQ','Greater Bay Airlines':'HB','HiSky':'H4','Iraqi Airways':'IA',
+  'Mahan Air':'W5','Manta Air':'7Y','Mavi Gok Airlines':'4M','Nesma Airlines':'NE',
+  'Nile Air':'NP','Nouvelair':'BJ','Qingdao Airlines':'QW','Qazaq Air':'IQ',
+  'Red Wings Airlines':'WZ','SalamAir':'OV','Sky Airline':'H2','Sky Express':'GQ',
+  'SkyUp Airlines':'PQ','StarFlyer':'7G','Tailwind Airlines':'TI','Ural Airlines':'U6',
+  'UTair':'UT','Viva Aerobus':'VB','Wideroe':'WF','Yemenia':'IY','Zambia Airways':'ZN'
+ };
+ const aliases={
+  'Airlink':['Airlink (SAA)'],'American Eagle':['Envoy Air as American Eagle','Envoy Air'],
   'Asky Airlines':['ASKY Airlines'],'Aurigny':['Aurigny Air Services'],
   'Biman Bangladesh':['Biman Bangladesh Airlines'],'CemAir':['Cem Air'],
   'DAT':['DAT Danish Air Transport'],'Drukair':['Druk Air'],
@@ -190,25 +219,37 @@ async function loadAirlineLogo(name,img){
   'StarFlyer':['Star Flyer'],'FlySafair':['Fly Safair'],
   'Andes Lineas Aereas':['Andes Líneas Aéreas'],'Azimuth Airlines':['Azimuth'],
   'Nouvelair':['NouvelAir'],'Red Wings Airlines':['Red Wings'],
-  'Viva Aerobus':['VivaAerobus'],'Wideroe':['Widerøe'],
-  'ANA Wings':['ANA Wings'],'Edelweiss':['Edelweiss Air']
+  'Viva Aerobus':['VivaAerobus','Viva'],'Wideroe':['Widerøe'],
+  'ANA Wings':['ANA Wings'],'Edelweiss':['Edelweiss Air'],
+  'LAM Mozambique':['LAM Mozambique Airlines','Air Mozambique'],
+  'Qazaq Air':['QAZAQ AIR'],'Mavi Gok Airlines':['Mavi Gök Airlines']
  };
- const wanted=[name,...(catalogAliases[name]||[])].map(normalizeAirlineName);
- let candidates=[];
+ const wanted=[name,...(aliases[name]||[])].map(normalizeAirlineName);
  try{
   const catalog=await getAirlineCatalog();
-  const entry=catalog.find(item=>wanted.includes(normalizeAirlineName(item.name))||
-                                 wanted.includes(normalizeAirlineName(item.slug)));
+  let entry=catalog.find(item=>{
+   const names=[item.name,item.slug,...(item.aliases||[]).map(a=>a.name),...(item.former||[]).map(a=>a.name)];
+   return names.some(value=>wanted.includes(normalizeAirlineName(value)));
+  });
+  if(!entry){
+   const code=iataCodes[name];
+   if(code)entry=catalog.find(item=>item.iata===code);
+  }
   if(entry&&entry.slug){
-   const assets=entry.assets||{},logo=assets.logo||{},icon=assets.icon||{};
-   const base='https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+entry.slug+'/';
+   const assets=entry.assets||{};
+   const base='https://cdn.jsdelivr.net/npm/soaring-symbols@0.6.6/dist/airlines/'+entry.slug+'/';
+   const logo=assets.logo||{},icon=assets.icon||{},stacked=assets['logo-stacked']||{};
    if(logo.color)candidates.push(base+'logo.svg');
+   if(logo.dark)candidates.push(base+'logo-dark.svg');
    if(logo.mono)candidates.push(base+'logo-mono.svg');
+   if(stacked.color)candidates.push(base+'logo-stacked.svg');
    if(icon.color)candidates.push(base+'icon.svg');
+   if(icon.dark)candidates.push(base+'icon-dark.svg');
    if(icon.mono)candidates.push(base+'icon-mono.svg');
   }
  }catch(error){}
- // Curated Commons files are only used after catalog SVG variants fail or are absent.
+
+ // Curated Wikimedia Commons marks are a secondary source, not the first choice.
  const sourcedLogos={
   'AirAsia X':'AirAsia_X_Logo.svg','Aircalin':'Aircalin_wordmark.svg',
   'Arik Air':'Arik_Air_logo.svg','Arkia':'Arkia_Israeli_logo.svg',
@@ -236,15 +277,15 @@ async function loadAirlineLogo(name,img){
  };
  if(sourcedLogos[name]){
   candidates.push('https://commons.wikimedia.org/wiki/Special:FilePath/'+
-    encodeURIComponent(sourcedLogos[name]).replace(/%2F/g,'/'));
+   encodeURIComponent(sourcedLogos[name]).replace(/%2F/g,'/'));
  }
- let candidateIndex=0;
  function tryNext(){
   if(candidateIndex<candidates.length){img.src=candidates[candidateIndex++];return;}
   showFallback();
  }
  tryNext();
 }
+
 function populateAirlines(filter=''){
  const needle=filter.trim().toLowerCase();
  airlineSelect.innerHTML='';
