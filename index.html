@@ -36,16 +36,16 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 @keyframes liveryGlow{0%,100%{box-shadow:0 0 7px #27c9ff88,0 0 17px #27c9ff55,inset 0 0 10px #53d8ff22}50%{box-shadow:0 0 13px #27c9ffdd,0 0 30px #27c9ff99,0 0 44px #27c9ff44,inset 0 0 15px #53d8ff44}}
 .logo-orbit{position:absolute;z-index:3;inset:0;pointer-events:none;animation:logoOrbit 13s linear infinite}
 @keyframes logoOrbit{to{transform:rotate(360deg)}}
-.orbit-mark{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:38px;height:25px;border-radius:7px;background:#fff;box-shadow:0 2px 10px #0008;font-size:9px;font-weight:1000;letter-spacing:-.5px;transform-origin:center}
-.orbit-emirates{color:#d71920;font-family:Georgia,serif;font-style:italic;font-size:8px;transform:translate(-50%,-50%) translateY(-39px) rotate(-8deg)}
-.orbit-lufthansa{color:#071d49;border:2px solid #f4c500;border-radius:50%;width:25px;height:25px;font-size:17px;transform:translate(-50%,-50%) translateX(clamp(112px,36vw,170px));max-width:25px}
-.orbit-ba{color:#163b70;font-size:12px;font-style:italic;transform:translate(-50%,-50%) translateY(39px);position:absolute}
+.orbit-mark{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:58px;height:34px;padding:4px;border-radius:7px;background:#fff;box-shadow:0 2px 10px #0008;transform-origin:center}.orbit-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.orbit-emirates{transform:translate(-50%,-50%) translateY(-43px) rotate(-8deg)}
+.orbit-lufthansa{width:48px;height:48px;padding:5px;border:2px solid #f4c500;border-radius:50%;transform:translate(-50%,-50%) translateX(clamp(112px,36vw,170px))}
+.orbit-ba{width:58px;height:34px;transform:translate(-50%,-50%) translateY(43px)}
 .livery-panel{margin-top:9px;padding:12px;border:1px solid #34516d;border-radius:13px;background:#071727}.livery-panel[hidden]{display:none}.livery-panel input{width:100%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:10px;font:inherit}
 .airline-results{margin-top:8px;max-height:230px;overflow:auto;display:grid;gap:5px}
 .airline-option{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid #29435e;border-radius:9px;background:#102b44;color:#eef6ff;text-align:left;font:inherit;font-size:.82rem;cursor:pointer}
 .airline-option:hover,.airline-option[aria-selected="true"]{background:#1b4568;border-color:#72dce8}
 .airline-logo{width:35px;height:28px;flex:0 0 35px;border-radius:6px;background:#fff;display:grid;place-items:center;overflow:hidden;color:#173b70;font-size:10px;font-weight:1000;letter-spacing:-.5px}
-.airline-logo.emirates{font-family:Georgia,serif;font-style:italic;color:#d71920;font-size:8px}
+.airline-logo img{width:100%;height:100%;object-fit:contain;padding:3px}.airline-logo.emirates{font-family:Georgia,serif;font-style:italic;color:#d71920;font-size:8px}
 .airline-logo.lufthansa{border:3px solid #f0c400;border-radius:50%;width:27px;height:27px;flex-basis:27px;margin:0 4px;color:#071d49;font-size:17px}
 .airline-logo.british-airways{color:#173b70;font-size:12px;font-style:italic;text-shadow:2px 1px #d71920}
 .airline-name{flex:1}
@@ -65,7 +65,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <div class="sim-controls">
     <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777" placeholder="Type an aircraft…"><datalist id="planeChoices"><option>Boeing 737</option><option>Boeing 747</option><option>Boeing 777</option><option>Boeing 787</option><option>Airbus A320</option><option>Airbus A330</option><option>Airbus A350</option><option>Airbus A380</option><option>Concorde</option></datalist><button id="changePlane">LOAD</button></label>
     <div class="livery-tools">
-      <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false"><span class="livery-button-label">✈ Choose airline livery · 150+</span><span class="logo-orbit" aria-hidden="true"><span class="orbit-mark orbit-emirates">Emirates</span><span class="orbit-mark orbit-lufthansa"><b>✦</b></span><span class="orbit-mark orbit-ba">BA</span></span></button>
+      <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false"><span class="livery-button-label">✈ Choose airline livery · 150+</span><span class="logo-orbit" aria-hidden="true"><span class="orbit-mark orbit-emirates"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/emirates/logo.svg" alt="Emirates logo"></span><span class="orbit-mark orbit-lufthansa"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/lufthansa/logo.svg" alt="Lufthansa crane logo"></span><span class="orbit-mark orbit-ba"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/british-airways/logo.svg" alt="British Airways logo"></span></span></button>
       <div class="livery-panel" id="airlinePickerPanel" hidden>
         <input id="airlineSearch" type="search" placeholder="Search 150+ airlines…" aria-label="Search airlines">
         <div id="airlineSelect" class="airline-results" role="listbox" aria-label="Choose an airline"></div>
@@ -132,9 +132,9 @@ const airlineSearch=document.getElementById('airlineSearch');
 const liveryStatus=document.getElementById('liveryStatus');
 let api=null,ready=false,originalMaterials=[];
 function logoMarkup(name){
- if(name==='Emirates')return '<span class="airline-logo emirates">Emirates</span>';
- if(name==='Lufthansa')return '<span class="airline-logo lufthansa">✦</span>';
- if(name==='British Airways')return '<span class="airline-logo british-airways">BA</span>';
+ if(name==='Emirates')return '<span class="airline-logo"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/emirates/icon.svg" alt="Emirates logo"></span>';
+ if(name==='Lufthansa')return '<span class="airline-logo lufthansa"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/lufthansa/icon.svg" alt="Lufthansa crane logo"></span>';
+ if(name==='British Airways')return '<span class="airline-logo"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/british-airways/icon.svg" alt="British Airways logo"></span>';
  const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
  const color=airlineBrand[name]||'#315a7d';
  return '<span class="airline-logo" style="color:'+color+'">'+initials+'</span>';
