@@ -34,23 +34,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .livery-toggle{position:relative;width:auto;min-width:190px;min-height:42px;padding:9px 18px;font-size:.82rem;border-radius:11px;overflow:visible;background:linear-gradient(110deg,#174d70,#15314b);color:#eaf8ff;border:1px solid #61d9f2;cursor:pointer;isolation:isolate;box-shadow:0 0 8px #27c9ff99,0 0 20px #27c9ff66,inset 0 0 12px #53d8ff22;animation:liveryGlow 2.2s ease-in-out infinite}
 .livery-button-label{position:relative;z-index:2;text-shadow:0 0 10px #b4f5ff88}
 @keyframes liveryGlow{0%,100%{box-shadow:0 0 7px #27c9ff88,0 0 17px #27c9ff55,inset 0 0 10px #53d8ff22}50%{box-shadow:0 0 13px #27c9ffdd,0 0 30px #27c9ff99,0 0 44px #27c9ff44,inset 0 0 15px #53d8ff44}}
-.logo-orbit{position:absolute;z-index:3;inset:0;pointer-events:none}
-.orbit-mark{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:58px;height:34px;padding:4px;border-radius:7px;background:transparent;box-shadow:none;animation:logoOutlineLap 9s linear infinite}.orbit-mark img{display:block;width:100%;height:100%;object-fit:contain;background:transparent;filter:brightness(1.65) contrast(1.2) drop-shadow(0 0 7px #8eeaff)}
-@keyframes logoOutlineLap{
- 0%{transform:translate(-50%,-50%) translate(-68px,-32px)}
- 12%{transform:translate(-50%,-50%) translate(68px,-32px)}
- 17%{transform:translate(-50%,-50%) translate(108px,-18px)}
- 25%{transform:translate(-50%,-50%) translate(108px,18px)}
- 30%{transform:translate(-50%,-50%) translate(68px,32px)}
- 50%{transform:translate(-50%,-50%) translate(-68px,32px)}
- 55%{transform:translate(-50%,-50%) translate(-108px,18px)}
- 63%{transform:translate(-50%,-50%) translate(-108px,-18px)}
- 68%{transform:translate(-50%,-50%) translate(-68px,-32px)}
- 100%{transform:translate(-50%,-50%) translate(-68px,-32px)}
-}
-.orbit-emirates{animation:logoOutlineLap 9s linear 0s infinite!important;will-change:transform}
-.orbit-lufthansa{width:52px;height:52px;padding:4px;border:0;border-radius:50%;animation:logoOutlineLap 9s linear -3s infinite!important;will-change:transform}.orbit-lufthansa img{filter:brightness(2.1) contrast(1.25) saturate(1.35) drop-shadow(0 0 10px #fff) drop-shadow(0 0 13px #62dfff)}
-.orbit-ba{width:54px;height:31px;animation:logoOutlineLap 9s linear -6s infinite!important;will-change:transform}
 .livery-panel{margin-top:9px;padding:12px;border:1px solid #34516d;border-radius:13px;background:#071727}.livery-panel[hidden]{display:none}.livery-panel input{width:100%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:10px;font:inherit}
 .airline-results{margin-top:8px;max-height:230px;overflow:auto;display:grid;gap:5px}
 .airline-option{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid #29435e;border-radius:9px;background:#102b44;color:#eef6ff;text-align:left;font:inherit;font-size:.82rem;cursor:pointer}
@@ -76,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <div class="sim-controls">
     <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777" placeholder="Type an aircraft…"><datalist id="planeChoices"><option>Boeing 737</option><option>Boeing 747</option><option>Boeing 777</option><option>Boeing 787</option><option>Airbus A320</option><option>Airbus A330</option><option>Airbus A350</option><option>Airbus A380</option><option>Concorde</option></datalist><button id="changePlane">LOAD</button></label>
     <div class="livery-tools">
-      <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false"><span class="livery-button-label">✈ Choose airline livery · 150+</span><span class="logo-orbit" aria-hidden="true"><span class="orbit-mark orbit-emirates"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/emirates/logo.svg" alt="Emirates logo"></span><span class="orbit-mark orbit-lufthansa"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/lufthansa/logo.svg" alt="Lufthansa crane logo"></span><span class="orbit-mark orbit-ba"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/british-airways/logo.svg" alt="British Airways logo"></span></span></button>
+      <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false"><span class="livery-button-label">✈ Choose airline livery · 150+</span></button>
       <div class="livery-panel" id="airlinePickerPanel" hidden>
         <input id="airlineSearch" type="search" placeholder="Search 150+ airlines…" aria-label="Search airlines">
         <div id="airlineSelect" class="airline-results" role="listbox" aria-label="Choose an airline"></div>
