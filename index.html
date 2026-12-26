@@ -177,6 +177,11 @@ async function loadAirlineLogo(name,img){
  const showImage=()=>{img.style.visibility='visible';fallback.hidden=true;};
  img.onload=showImage;
  img.onerror=showFallback;
+ // Locally stored transparent logo supplied for Air Belgium.
+ if(name==='Air Belgium'){
+  img.src='./assets/airlines/air-belgium.svg';
+  return;
+ }
  // Aeroflot's current English/Russian wordmark from its 2025 logo guide,
  // rather than the historical winged emblem.
  if(name==='Aeroflot'){
