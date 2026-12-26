@@ -55,7 +55,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="wrap hero"><div><div class="eyebrow">Mad Airport • Community Hub</div><h1>Fly smart.<br><span>Play fair.</span></h1><p>Welcome to Mad Airport — the official home for Mad Airport community rules, aviation discovery and helpful search tools. Keep the skies friendly for everyone.</p><div class="actions"><a class="btn primary" href="#rules">Read the rules ↓</a><a class="btn" href="https://discord.gg/WBRjWgzCtf" target="_blank" rel="noopener">Join Discord ↗</a></div></div>
 <div class="sim-panel">
   <div class="sim-top"><span class="live-dot"></span><b>MAD AIRPORT 3D FLIGHT DECK</b><span id="simStatusText">3D AIRCRAFT</span></div>
-  <div id="aircraft3d" aria-label="Interactive Boeing 777-300ER 3D aircraft viewer"><iframe id="sketchfabViewer" title="Boeing 777-300ER by hakai315" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><div class="sim-overlay" id="simOverlay">HAKAI 3D MODEL · AIRLINE LIVERY PREVIEW</div></div>
+  <div id="aircraft3d" aria-label="Interactive Boeing 777-300ER 3D aircraft viewer"><iframe id="sketchfabViewer" title="Boeing 777-300ER by hakai315" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><div class="sim-overlay" id="simOverlay">HAKAI 3D MODEL · INTERACTIVE VIEWER</div></div>
   <div class="sim-controls">
     <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777" placeholder="Type an aircraft…"><datalist id="planeChoices"><option>Boeing 737</option><option>Boeing 747</option><option>Boeing 777</option><option>Boeing 787</option><option>Airbus A320</option><option>Airbus A330</option><option>Airbus A350</option><option>Airbus A380</option><option>Concorde</option></datalist><button id="changePlane">LOAD</button></label>
     <div class="livery-tools">
@@ -152,7 +152,7 @@ function airlineSlug(name){
 }
 let airlineCatalogPromise=null;
 function normalizeAirlineName(value){
- return String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 }
 function getAirlineCatalog(){
  if(!airlineCatalogPromise){
@@ -211,7 +211,7 @@ async function loadAirlineLogo(name,img){
 function populateAirlines(filter=''){
  const needle=filter.trim().toLowerCase();
  airlineSelect.innerHTML='';
- airlineNames.filter(n=>n.toLowerCase().includes(needle)).forEach(name=>{
+ [...new Set(airlineNames)].filter(n=>n.toLowerCase().includes(needle)).forEach(name=>{
   const button=document.createElement('button');
   button.type='button';button.className='airline-option';button.setAttribute('role','option');
   button.setAttribute('aria-selected','false');
