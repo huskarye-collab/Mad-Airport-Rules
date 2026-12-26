@@ -187,6 +187,36 @@ async function loadAirlineLogo(name,img){
   img.src='./assets/airlines/air-cairo.png';
   return;
  }
+ // Airline code logo sources for the complete 92-airline missing-logo list.
+ // The CDN supplies the airline's brand mark as a PNG; on failure the initials remain visible.
+ const airlineLogoCodes={
+  'Air Belgium':'KF','Air Cairo':'SM','Air Seychelles':'HM','AirAsia X':'D7','Aircalin':'SB',
+  'Airlink':'4Z','American Eagle':'MQ','ANA Wings':'EH','Arik Air':'W3','Arkia':'IZ',
+  'Asky Airlines':'KP','Aurigny':'GR','Batik Air':'ID','Biman Bangladesh':'BG','Blue Air':'0B',
+  'CAL Cargo Airlines':'5C','Cape Air':'9K','Caribbean Airlines':'BW','CemAir':'5Z',
+  'Corsair International':'SS','Croatia Airlines':'OU','Czech Airlines':'OK','DAT':'DX',
+  'Discover Airlines':'VE','Donghai Airlines':'DZ','Drukair':'KB','Eastern Airways':'T3',
+  'Edelweiss Air':'WK','Enter Air':'E4','FlyArystan':'FS','Hong Kong Airlines':'HX','JetBlue':'B6',
+  'Kulula':'MN','LAM Mozambique':'TM','Lao Airlines':'QV','Loganair':'LM',
+  'MIAT Mongolian Airlines':'OM','Mokulele Airlines':'MW','Norse Atlantic Airways':'Z0',
+  'PLAY':'OG','Precision Air':'PW','Royal Jordanian':'RJ','SAS Scandinavian Airlines':'SK',
+  'Skymark Airlines':'BC','Smartwings':'QS','Sun Country Airlines':'SY','SunExpress':'XQ',
+  'Ukraine International Airlines':'PS','ZIPAIR Tokyo':'ZG','Air Nostrum':'YW','Air Senegal':'HC',
+  'Air Vanuatu':'NF','Alliance Airlines':'QQ','Amaszonas':'Z8','Andes Lineas Aereas':'OY',
+  'Azimuth Airlines':'A4','Badr Airlines':'J4','Berniq Airways':'NB','Carpatair':'V3',
+  'Chair Airlines':'GM','Conviasa':'V0','Daallo Airlines':'D3','Eagle Air':'H7',
+  'Edelweiss':'WK','Fastjet':'FN','FlySafair':'FA','Freebird Airlines':'FH',
+  'German Airways':'ZQ','Greater Bay Airlines':'HB','HiSky':'H4','Iraqi Airways':'IA',
+  'Mahan Air':'W5','Manta Air':'7Y','Mavi Gok Airlines':'4M','Nesma Airlines':'NE',
+  'Nile Air':'NP','Nouvelair':'BJ','Qingdao Airlines':'QW','Qazaq Air':'IQ',
+  'Red Wings Airlines':'WZ','SalamAir':'OV','Sky Airline':'H2','Sky Express':'GQ',
+  'SkyUp Airlines':'PQ','StarFlyer':'7G','Tailwind Airlines':'TI','Ural Airlines':'U6',
+  'UTair':'UT','Viva Aerobus':'VB','Wideroe':'WF','Yemenia':'IY','Zambia Airways':'ZN'
+ };
+ if(airlineLogoCodes[name]){
+  img.src='https://images.kiwi.com/airlines/64/'+encodeURIComponent(airlineLogoCodes[name])+'.png';
+  return;
+ }
  // Verified Commons logo files from Pelgrim's published airline-logo credits.
  const sourcedLogos={
   'AirAsia X':'AirAsia_X_Logo.svg',
