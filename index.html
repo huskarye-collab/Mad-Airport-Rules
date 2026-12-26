@@ -38,8 +38,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .airline-results{margin-top:8px;max-height:230px;overflow:auto;display:grid;gap:5px}
 .airline-option{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid #29435e;border-radius:9px;background:#102b44;color:#eef6ff;text-align:left;font:inherit;font-size:.82rem;cursor:pointer}
 .airline-option:hover,.airline-option[aria-selected="true"]{background:#1b4568;border-color:#72dce8}
-.airline-logo{width:54px;height:34px;flex:0 0 54px;border-radius:6px;background:transparent;display:grid;place-items:center;overflow:hidden;color:#173b70;font-size:10px;font-weight:1000;letter-spacing:-.5px}
-.airline-logo img{display:block;width:100%;height:100%;object-fit:contain;padding:2px;visibility:hidden}.airline-logo img[hidden],.airline-fallback[hidden]{display:none}.airline-fallback{font-size:11px;font-weight:900;letter-spacing:.04em;color:#d9f4ff}.airline-logo.emirates{font-family:Georgia,serif;font-style:italic;color:#d71920;font-size:8px}
+.airline-logo{width:42px;height:28px;flex:0 0 42px;border-radius:4px;background:transparent;display:grid;place-items:center;overflow:hidden;color:#173b70;font-size:10px;font-weight:1000;letter-spacing:-.5px}
+.airline-logo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:0;margin:auto;background:transparent;visibility:hidden}.airline-logo img[hidden],.airline-fallback[hidden]{display:none}.airline-fallback{font-size:11px;font-weight:900;letter-spacing:.04em;color:#d9f4ff}.airline-logo.emirates{font-family:Georgia,serif;font-style:italic;color:#d71920;font-size:8px}
 .airline-logo.lufthansa{border:0;border-radius:50%;width:27px;height:27px;flex-basis:27px;margin:0 4px;color:#071d49;font-size:17px}
 .airline-logo.british-airways{color:#173b70;font-size:12px;font-style:italic;text-shadow:2px 1px #d71920}
 .airline-name{flex:1}
@@ -175,8 +175,38 @@ async function loadAirlineLogo(name,img){
  const fallback=img.parentElement.querySelector('.airline-fallback');
  const showFallback=()=>{img.style.visibility='hidden';fallback.hidden=false;};
  const showImage=()=>{img.style.visibility='visible';fallback.hidden=true;};
+ let triedCatalogFallback=false;
  img.onload=showImage;
- img.onerror=showFallback;
+ img.onerror=async()=>{
+  if(!triedCatalogFallback){
+   triedCatalogFallback=true;
+   try{
+    const catalog=await getAirlineCatalog();
+    const aliases={
+     'Airlink':['Airlink (SAA)'],'American Eagle':['Envoy Air as American Eagle'],
+     'Asky Airlines':['ASKY Airlines'],'Aurigny':['Aurigny Air Services'],
+     'Biman Bangladesh':['Biman Bangladesh Airlines'],'CemAir':['Cem Air'],
+     'DAT':['DAT Danish Air Transport'],'Drukair':['Druk Air'],
+     'JetBlue':['JetBlue Airways'],'Loganair':['LoganAir LM'],
+     'Norse Atlantic Airways':['Norse Atlantic Airways'],'SAS Scandinavian Airlines':['SAS'],
+     'Smartwings':['SmartWings'],'StarFlyer':['Star Flyer'],'FlySafair':['Fly Safair'],
+     'Andes Lineas Aereas':['Andes Líneas Aéreas'],'Azimuth Airlines':['Azimuth'],
+     'Nouvelair':['NouvelAir'],'Red Wings Airlines':['Red Wings'],
+     'Viva Aerobus':['VivaAerobus'],'Wideroe':['Widerøe']
+    };
+    const wanted=[name,...(aliases[name]||[])].map(normalizeAirlineName);
+    const entry=catalog.find(item=>wanted.includes(normalizeAirlineName(item.name)))||
+                catalog.find(item=>wanted.includes(normalizeAirlineName(item.slug)));
+    const assets=entry&&entry.assets||{};
+    const kind=assets.logo?'logo':(assets.icon?'icon':null);
+    if(entry&&entry.slug&&kind){
+     img.src='https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+entry.slug+'/'+kind+'.svg';
+     return;
+    }
+   }catch(error){}
+  }
+  showFallback();
+ };
  // Locally stored transparent logo supplied for Air Belgium.
  if(name==='Air Belgium'){
   img.src='./assets/airlines/air-belgium.svg';
