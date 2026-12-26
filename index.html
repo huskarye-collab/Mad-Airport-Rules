@@ -217,6 +217,34 @@ async function loadAirlineLogo(name,img){
   img.src='./assets/airlines/air-cairo.png';
   return;
  }
+ // Prefer clean, transparent Soaring Symbols SVG marks over raster airline tiles.
+ try{
+  const catalog=await getAirlineCatalog();
+  const catalogAliases={
+   'Airlink':['Airlink (SAA)'],'American Eagle':['Envoy Air as American Eagle'],
+   'Asky Airlines':['ASKY Airlines'],'Aurigny':['Aurigny Air Services'],
+   'Biman Bangladesh':['Biman Bangladesh Airlines'],'CemAir':['Cem Air'],
+   'DAT':['DAT Danish Air Transport'],'Drukair':['Druk Air'],
+   'JetBlue':['JetBlue Airways'],'Loganair':['LoganAir LM'],
+   'SAS Scandinavian Airlines':['SAS'],'Smartwings':['SmartWings'],
+   'StarFlyer':['Star Flyer'],'FlySafair':['Fly Safair'],
+   'Andes Lineas Aereas':['Andes Líneas Aéreas'],'Azimuth Airlines':['Azimuth'],
+   'Nouvelair':['NouvelAir'],'Red Wings Airlines':['Red Wings'],
+   'Viva Aerobus':['VivaAerobus'],'Wideroe':['Widerøe']
+  };
+  const wanted=[name,...(catalogAliases[name]||[])].map(normalizeAirlineName);
+  const entry=catalog.find(item=>wanted.includes(normalizeAirlineName(item.name))||
+                                 wanted.includes(normalizeAirlineName(item.slug)));
+  const assets=entry&&entry.assets||{};
+  const logo=assets.logo||{};
+  const icon=assets.icon||{};
+  const mark=logo.color?'logo.svg':(logo.mono?'logo-mono.svg':
+             (icon.color?'icon.svg':(icon.mono?'icon-mono.svg':null)));
+  if(entry&&entry.slug&&mark){
+   img.src='https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+entry.slug+'/'+mark;
+   return;
+  }
+ }catch(error){}
  // Airline code logo sources for the complete 92-airline missing-logo list.
  // The CDN supplies the airline's brand mark as a PNG; on failure the initials remain visible.
  const airlineLogoCodes={
