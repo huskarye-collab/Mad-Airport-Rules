@@ -30,7 +30,28 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 @media(max-width:760px){#aircraft3d{height:245px}.sim-top{font-size:.6rem}}
 
 
-.livery-tools{margin-top:12px}.livery-toggle{width:100%;background:linear-gradient(110deg,#174d70,#15314b);color:#eaf8ff;border-color:#3c6a88;cursor:pointer}.livery-panel{margin-top:9px;padding:12px;border:1px solid #34516d;border-radius:13px;background:#071727}.livery-panel[hidden]{display:none}.livery-panel input,.livery-panel select{width:100%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:10px;font:inherit}.livery-panel select{margin-top:8px;min-height:150px}.livery-panel option{padding:6px}.livery-status{color:#8fe3e9;font-size:.78rem;margin:9px 0 5px}.livery-panel small{display:block;color:#91a9bf;font-size:.68rem;line-height:1.45}
+.livery-tools{margin-top:12px;padding:20px 0 4px}
+.livery-toggle{position:relative;width:100%;min-height:54px;overflow:visible;background:linear-gradient(110deg,#174d70,#15314b);color:#eaf8ff;border:1px solid #61d9f2;cursor:pointer;isolation:isolate;box-shadow:0 0 8px #27c9ff99,0 0 20px #27c9ff66,inset 0 0 12px #53d8ff22;animation:liveryGlow 2.2s ease-in-out infinite}
+.livery-button-label{position:relative;z-index:2;text-shadow:0 0 10px #b4f5ff88}
+@keyframes liveryGlow{0%,100%{box-shadow:0 0 7px #27c9ff88,0 0 17px #27c9ff55,inset 0 0 10px #53d8ff22}50%{box-shadow:0 0 13px #27c9ffdd,0 0 30px #27c9ff99,0 0 44px #27c9ff44,inset 0 0 15px #53d8ff44}}
+.logo-orbit{position:absolute;z-index:3;inset:0;pointer-events:none;animation:logoOrbit 13s linear infinite}
+@keyframes logoOrbit{to{transform:rotate(360deg)}}
+.orbit-mark{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:38px;height:25px;border-radius:7px;background:#fff;box-shadow:0 2px 10px #0008;font-size:9px;font-weight:1000;letter-spacing:-.5px;transform-origin:center}
+.orbit-emirates{color:#d71920;font-family:Georgia,serif;font-style:italic;font-size:8px;transform:translate(-50%,-50%) translateY(-39px) rotate(-8deg)}
+.orbit-lufthansa{color:#071d49;border:2px solid #f4c500;border-radius:50%;width:25px;height:25px;font-size:17px;transform:translate(-50%,-50%) translateX(48vw);max-width:25px}
+.orbit-ba{color:#163b70;font-size:12px;font-style:italic;transform:translate(-50%,-50%) translateY(39px);position:absolute}
+.livery-panel{margin-top:9px;padding:12px;border:1px solid #34516d;border-radius:13px;background:#071727}.livery-panel[hidden]{display:none}.livery-panel input{width:100%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:10px;font:inherit}
+.airline-results{margin-top:8px;max-height:230px;overflow:auto;display:grid;gap:5px}
+.airline-option{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid #29435e;border-radius:9px;background:#102b44;color:#eef6ff;text-align:left;font:inherit;font-size:.82rem;cursor:pointer}
+.airline-option:hover,.airline-option[aria-selected="true"]{background:#1b4568;border-color:#72dce8}
+.airline-logo{width:35px;height:28px;flex:0 0 35px;border-radius:6px;background:#fff;display:grid;place-items:center;overflow:hidden;color:#173b70;font-size:10px;font-weight:1000;letter-spacing:-.5px}
+.airline-logo.emirates{font-family:Georgia,serif;font-style:italic;color:#d71920;font-size:8px}
+.airline-logo.lufthansa{border:3px solid #f0c400;border-radius:50%;width:27px;height:27px;flex-basis:27px;margin:0 4px;color:#071d49;font-size:17px}
+.airline-logo.british-airways{color:#173b70;font-size:12px;font-style:italic;text-shadow:2px 1px #d71920}
+.airline-name{flex:1}
+.livery-status{color:#8fe3e9;font-size:.78rem;margin:9px 0 5px}.livery-panel small{display:block;color:#91a9bf;font-size:.68rem;line-height:1.45}
+@media(max-width:480px){.orbit-lufthansa{transform:translate(-50%,-50%) translateX(42vw)}}
+@media(prefers-reduced-motion:reduce){.livery-toggle,.logo-orbit{animation:none!important}}
 
 </style>
 </head>
@@ -44,10 +65,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <div class="sim-controls">
     <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777" placeholder="Type an aircraft…"><datalist id="planeChoices"><option>Boeing 737</option><option>Boeing 747</option><option>Boeing 777</option><option>Boeing 787</option><option>Airbus A320</option><option>Airbus A330</option><option>Airbus A350</option><option>Airbus A380</option><option>Concorde</option></datalist><button id="changePlane">LOAD</button></label>
     <div class="livery-tools">
-      <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false">✈ Choose airline livery · 150+</button>
+      <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false"><span class="livery-button-label">✈ Choose airline livery · 150+</span><span class="logo-orbit" aria-hidden="true"><span class="orbit-mark orbit-emirates">Emirates</span><span class="orbit-mark orbit-lufthansa"><b>✦</b></span><span class="orbit-mark orbit-ba">BA</span></span></button>
       <div class="livery-panel" id="airlinePickerPanel" hidden>
         <input id="airlineSearch" type="search" placeholder="Search 150+ airlines…" aria-label="Search airlines">
-        <select id="airlineSelect" size="7" aria-label="Choose an airline"></select>
+        <div id="airlineSelect" class="airline-results" role="listbox" aria-label="Choose an airline"></div>
         <p id="liveryStatus" class="livery-status" aria-live="polite">Choose an airline to preview its colours on the aircraft.</p>
         <small>Colour preview only. Exact logos, lettering and stripe placement require a matching aircraft texture.</small>
       </div>
@@ -110,11 +131,28 @@ const airlineSelect=document.getElementById('airlineSelect');
 const airlineSearch=document.getElementById('airlineSearch');
 const liveryStatus=document.getElementById('liveryStatus');
 let api=null,ready=false,originalMaterials=[];
+function logoMarkup(name){
+ if(name==='Emirates')return '<span class="airline-logo emirates">Emirates</span>';
+ if(name==='Lufthansa')return '<span class="airline-logo lufthansa">✦</span>';
+ if(name==='British Airways')return '<span class="airline-logo british-airways">BA</span>';
+ const initials=name.split(/\\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+ const color=airlineBrand[name]||'#315a7d';
+ return '<span class="airline-logo" style="color:'+color+'">'+initials+'</span>';
+}
 function populateAirlines(filter=''){
  const needle=filter.trim().toLowerCase();
  airlineSelect.innerHTML='';
  airlineNames.filter(n=>n.toLowerCase().includes(needle)).forEach(name=>{
-  const option=document.createElement('option');option.value=name;option.textContent=name;airlineSelect.appendChild(option);
+  const button=document.createElement('button');
+  button.type='button';button.className='airline-option';button.setAttribute('role','option');
+  button.setAttribute('aria-selected','false');
+  button.innerHTML=logoMarkup(name)+'<span class="airline-name"></span>';
+  button.querySelector('.airline-name').textContent=name;
+  button.addEventListener('click',()=>{
+   airlineSelect.querySelectorAll('.airline-option').forEach(el=>el.setAttribute('aria-selected','false'));
+   button.setAttribute('aria-selected','true');applyAirlineLivery(name);
+  });
+  airlineSelect.appendChild(button);
  });
 }
 populateAirlines();
@@ -163,7 +201,7 @@ function applyAirlineLivery(name){
   ?name+' colour preview applied ('+changed+' material(s)). Logos and exact stripe graphics are not included.'
   :name+' selected, but this model has no identifiable fuselage/tail materials. A texture-mapped livery is needed.';
 }
-airlineSelect.addEventListener('change',()=>applyAirlineLivery(airlineSelect.value));
+
 document.getElementById('changePlane').addEventListener('click',()=>{
  const name=planeInput.value.trim();
  if(!/boeing\s*777|777-?300(?:er)?/i.test(name)){
