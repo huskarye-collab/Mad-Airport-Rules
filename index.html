@@ -30,11 +30,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 @media(max-width:760px){#aircraft3d{height:245px}.sim-top{font-size:.6rem}}
 
 
-.livery-tools{margin-top:12px;padding:20px 0 4px}
-.livery-toggle{position:relative;width:100%;min-height:54px;overflow:visible;background:linear-gradient(110deg,#174d70,#15314b);color:#eaf8ff;border:1px solid #61d9f2;cursor:pointer;isolation:isolate;box-shadow:0 0 8px #27c9ff99,0 0 20px #27c9ff66,inset 0 0 12px #53d8ff22;animation:liveryGlow 2.2s ease-in-out infinite}
+.livery-tools{margin-top:12px;padding:26px 0 12px;display:flex;justify-content:center;position:relative}
+.livery-toggle{position:relative;width:auto;min-width:190px;min-height:42px;padding:9px 18px;font-size:.82rem;border-radius:11px;overflow:visible;background:linear-gradient(110deg,#174d70,#15314b);color:#eaf8ff;border:1px solid #61d9f2;cursor:pointer;isolation:isolate;box-shadow:0 0 8px #27c9ff99,0 0 20px #27c9ff66,inset 0 0 12px #53d8ff22;animation:liveryGlow 2.2s ease-in-out infinite}
 .livery-button-label{position:relative;z-index:2;text-shadow:0 0 10px #b4f5ff88}
 @keyframes liveryGlow{0%,100%{box-shadow:0 0 7px #27c9ff88,0 0 17px #27c9ff55,inset 0 0 10px #53d8ff22}50%{box-shadow:0 0 13px #27c9ffdd,0 0 30px #27c9ff99,0 0 44px #27c9ff44,inset 0 0 15px #53d8ff44}}
-.logo-orbit{position:absolute;z-index:3;inset:0;pointer-events:none;animation:logoOrbit 13s linear infinite}
+.logo-orbit{position:absolute;z-index:3;inset:-28px -28px;pointer-events:none;animation:logoOrbit 9s linear infinite}
 @keyframes logoOrbit{to{transform:rotate(360deg)}}
 .orbit-mark{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:58px;height:34px;padding:4px;border-radius:7px;background:transparent;box-shadow:none;transform-origin:center}.orbit-mark img{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
 .orbit-emirates{transform:translate(-50%,-50%) translateY(-43px) rotate(-8deg)}
@@ -50,7 +50,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .airline-logo.british-airways{color:#173b70;font-size:12px;font-style:italic;text-shadow:2px 1px #d71920}
 .airline-name{flex:1}
 .livery-status{color:#8fe3e9;font-size:.78rem;margin:9px 0 5px}.livery-panel small{display:block;color:#91a9bf;font-size:.68rem;line-height:1.45}
-@media(max-width:480px){.orbit-lufthansa{transform:translate(-50%,-50%) translateX(clamp(105px,34vw,145px))}}
+@media(max-width:480px){.livery-toggle{min-width:174px;padding:8px 13px;font-size:.76rem}.orbit-lufthansa{transform:translate(-50%,-50%) translateX(98px)}}
 @media(prefers-reduced-motion:reduce){.livery-toggle,.logo-orbit{animation:none!important}}
 
 </style>
