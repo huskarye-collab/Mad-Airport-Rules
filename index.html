@@ -161,6 +161,11 @@ function loadAirlineLogo(name,img){
  if(img.dataset.loaded==='yes')return;
  img.dataset.loaded='yes';
  const fallback=img.parentElement.querySelector('.airline-fallback');
+ if(name==="Aeroflot"){
+  img.onerror=()=>{img.hidden=true;fallback.hidden=false;};
+  img.src='https://commons.wikimedia.org/wiki/Special:Redirect/file/AEROFLOT_Logo_white_ru_svg.svg';
+  return;
+ }
  const slug=airlineSlug(name);
  const candidates=[
   'https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+slug+'/logo.svg',
