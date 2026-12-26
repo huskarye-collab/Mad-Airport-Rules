@@ -63,11 +63,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
       <div class="livery-panel" id="airlinePickerPanel" hidden>
         <input id="airlineSearch" type="search" placeholder="Search 150+ airlines…" aria-label="Search airlines">
         <div id="airlineSelect" class="airline-results" role="listbox" aria-label="Choose an airline"></div>
-        <p id="liveryStatus" class="livery-status" aria-live="polite">Choose an airline to preview its colours on the aircraft.</p>
-        <small>Colour preview only. Exact logos, lettering and stripe placement require a matching aircraft texture.</small>
+        <p id="liveryStatus" class="livery-status" aria-live="polite">Choose an airline to select its branding.</p>
+        <small>Real airline liveries need a UV-mapped texture made for this exact 3D model. This model does not expose a verified livery texture slot.</small>
       </div>
     </div>
-    <div class="sim-hint">Drag to rotate · Pinch or scroll to zoom · Choose an airline to preview its colours</div>
+    <div class="sim-hint">Drag to rotate · Pinch or scroll to zoom · Select an airline</div>
   </div>
 </div></div>
 <section id="rules"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Community standards</div><h2>Mad Airport Rules</h2><p>Everyone is expected to follow these rules in the server and during matches.</p></div></div><div class="rule-list">
@@ -129,17 +129,35 @@ function logoMarkup(name){
  const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase();
  return '<span class="airline-logo"><span class="airline-fallback" aria-hidden="true">'+initials+'</span><img data-airline-logo alt="'+name.replace(/"/g,'&quot;')+' logo" loading="lazy"></span>';
 }
-let symbolsPromise;
+function airlineSlug(name){
+ const aliases={
+  "ANA All Nippon Airways":"ana",
+  "GOL Linhas Aereas":"gol",
+  "AeroMexico":"aeromexico",
+  "Biman Bangladesh":"biman-bangladesh-airlines",
+  "Hainan Airlines":"hainan-airlines",
+  "AirAsia X":"airasia-x"
+ };
+ return aliases[name]||name.normalize('NFKD').replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+}
 function loadAirlineLogo(name,img){
  const fallback=img.parentElement.querySelector('.airline-fallback');
- img.onerror=()=>{img.hidden=true;fallback.hidden=false;};
+ const slug=airlineSlug(name);
+ const candidates=[
+  'https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+slug+'/logo.svg',
+  'https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+slug+'/icon.svg',
+  'https://unpkg.com/soaring-symbols@0.6/dist/airlines/'+slug+'/logo.svg',
+  'https://unpkg.com/soaring-symbols@0.6/dist/airlines/'+slug+'/icon.svg'
+ ];
+ let attempt=0;
  fallback.hidden=true;
- if(!symbolsPromise)symbolsPromise=import('https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/index.js');
- symbolsPromise.then(({getAirline,getAssetUrl})=>{
-  const airline=getAirline(name);
-  const url=airline&&getAssetUrl(airline,'logo');
-  if(url){img.src=url;}else{img.hidden=true;fallback.hidden=false;}
- }).catch(()=>{img.hidden=true;fallback.hidden=false;});
+ img.hidden=false;
+ img.onerror=()=>{
+  attempt++;
+  if(attempt<candidates.length){img.src=candidates[attempt];}
+  else{img.hidden=true;fallback.hidden=false;}
+ };
+ img.src=candidates[attempt];
 }
 function populateAirlines(filter=''){
  const needle=filter.trim().toLowerCase();
@@ -181,32 +199,8 @@ function hexOrHslToRgb(value){
 function applyAirlineLivery(name){
  if(!name)return;
  if(!api||!ready){liveryStatus.textContent='The 3D viewer is still loading. Try again in a moment.';return;}
- if(!originalMaterials.length){
-  api.getMaterialList(function(err,mats){
-   if(err||!mats||!mats.length){liveryStatus.textContent='Could not read the aircraft materials.';return;}
-   originalMaterials=mats.map(m=>JSON.parse(JSON.stringify(m)));
-   applyAirlineLivery(name);
-  });return;
- }
- const accent=hexOrHslToRgb(airlineColor(name));
- const bodyColor=accent.map(c=>Math.min(1,c*.42+.58));
- let changed=0;
- const protectedPart=/window|glass|cockpit|windshield|screen|wheel|tyre|tire|rubber|light|lamp/;
- const exteriorPart=/fuselage|body|aircraft|plane|exterior|livery|tail|fin|vertical|stabilizer|wing|engine|fairing|cowling|pylon/;
- const eligible=originalMaterials.filter(m=>!protectedPart.test((m.name||'').toLowerCase()));
- const matched=eligible.filter(m=>exteriorPart.test((m.name||'').toLowerCase()));
- const targets=matched.length?matched:eligible;
- targets.forEach(source=>{
-  const mat=JSON.parse(JSON.stringify(source));
-  const label=(mat.name||'').toLowerCase();
-  const tail=/tail|fin|vertical|stabilizer/.test(label);
-  channelColor(mat,tail?accent:bodyColor);
-  api.setMaterial(mat,function(){});
-  changed++;
- });
- liveryStatus.textContent=changed
-  ?name+' colour livery preview applied to '+changed+' aircraft material(s). This is a colour preview; exact airline decals and stripe textures need model-specific texture maps.'
-  :'Could not find editable aircraft materials for '+name+'.';
+ liveryStatus.textContent=name+' selected. This Boeing 777 model has no verified airline texture/UV livery slot, so the real paint scheme cannot be applied to it. The previous faint colour tint has been disabled rather than pretending it is a real livery.';
+ statusText.textContent='AIRLINE SELECTED';
 }
 
 document.getElementById('changePlane').addEventListener('click',()=>{
