@@ -126,12 +126,20 @@ const airlineSearch=document.getElementById('airlineSearch');
 const liveryStatus=document.getElementById('liveryStatus');
 let api=null,ready=false,originalMaterials=[];
 function logoMarkup(name){
- if(name==='Emirates')return '<span class="airline-logo"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/emirates/icon.svg" alt="Emirates logo"></span>';
- if(name==='Lufthansa')return '<span class="airline-logo lufthansa"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/lufthansa/icon.svg" alt="Lufthansa crane logo"></span>';
- if(name==='British Airways')return '<span class="airline-logo"><img src="https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/british-airways/icon.svg" alt="British Airways logo"></span>';
- const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
- const color=airlineBrand[name]||'#315a7d';
- return '<span class="airline-logo" style="color:'+color+'">'+initials+'</span>';
+ return '<span class="airline-logo"><img data-airline-logo="'+name.replace(/"/g,'&quot;')+'" alt="'+name.replace(/"/g,'&quot;')+' logo" loading="lazy"></span>';
+}
+async function loadAirlineLogo(name,img){
+ const url='https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=thumbnail&pithumbsize=120&titles='+encodeURIComponent(name)+'&origin=*';
+ try{
+  const response=await fetch(url);
+  if(!response.ok)throw new Error('Logo lookup failed');
+  const data=await response.json();
+  const page=Object.values(data.query.pages)[0];
+  if(page&&page.thumbnail&&page.thumbnail.source){
+   img.src=page.thumbnail.source;
+   img.onerror=()=>{img.style.display='none';};
+  }else{img.style.display='none';}
+ }catch(error){img.style.display='none';}
 }
 function populateAirlines(filter=''){
  const needle=filter.trim().toLowerCase();
@@ -141,7 +149,7 @@ function populateAirlines(filter=''){
   button.type='button';button.className='airline-option';button.setAttribute('role','option');
   button.setAttribute('aria-selected','false');
   button.innerHTML=logoMarkup(name)+'<span class="airline-name"></span>';
-  button.querySelector('.airline-name').textContent=name;
+  button.querySelector('.airline-name').textContent=name;loadAirlineLogo(name,button.querySelector('img[data-airline-logo]'));
   button.addEventListener('click',()=>{
    airlineSelect.querySelectorAll('.airline-option').forEach(el=>el.setAttribute('aria-selected','false'));
    button.setAttribute('aria-selected','true');applyAirlineLivery(name);
