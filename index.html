@@ -182,6 +182,11 @@ async function loadAirlineLogo(name,img){
   img.src='./assets/airlines/air-belgium.svg';
   return;
  }
+ // Locally stored transparent logo supplied for Air Cairo.
+ if(name==='Air Cairo'){
+  img.src='./assets/airlines/air-cairo.png';
+  return;
+ }
  // Aeroflot's current English/Russian wordmark from its 2025 logo guide,
  // rather than the historical winged emblem.
  if(name==='Aeroflot'){
