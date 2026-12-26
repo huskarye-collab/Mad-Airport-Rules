@@ -108,11 +108,11 @@ const iframe=document.getElementById('sketchfabViewer');
 const statusText=document.getElementById('simStatusText');
 const planeInput=document.getElementById('planeInput');
 const airlineNames = [
-"Air Canada","Air France","Air India","Air New Zealand","Alaska Airlines","American Airlines","ANA All Nippon Airways","Asiana Airlines","Austrian Airlines","Avianca","Azul Brazilian Airlines","British Airways","Brussels Airlines","Cathay Pacific","China Airlines","China Eastern Airlines","China Southern Airlines","Delta Air Lines","easyJet","Emirates","Etihad Airways","EVA Air","Finnair","Garuda Indonesia","Iberia","Icelandair","Japan Airlines","KLM","Korean Air","LATAM Airlines","Lufthansa","Malaysia Airlines","Qantas","Qatar Airways","Ryanair","Saudia","Singapore Airlines","Southwest Airlines","SWISS","Thai Airways","Turkish Airlines","United Airlines","Virgin Atlantic","Virgin Australia","Wizz Air",
+"Azerbaijan Airlines","Air Canada","Air France","Air India","Air New Zealand","Alaska Airlines","American Airlines","ANA All Nippon Airways","Asiana Airlines","Austrian Airlines","Avianca","Azul Brazilian Airlines","British Airways","Brussels Airlines","Cathay Pacific","China Airlines","China Eastern Airlines","China Southern Airlines","Delta Air Lines","easyJet","Emirates","Etihad Airways","EVA Air","Finnair","Garuda Indonesia","Iberia","Icelandair","Japan Airlines","KLM","Korean Air","LATAM Airlines","Lufthansa","Malaysia Airlines","Qantas","Qatar Airways","Ryanair","Saudia","Singapore Airlines","Southwest Airlines","SWISS","Thai Airways","Turkish Airlines","United Airlines","Virgin Atlantic","Virgin Australia","Wizz Air",
 "Aer Lingus","Aeroflot","Aerolineas Argentinas","AeroMexico","Air Astana","Air Baltic","Air Belgium","Air Botswana","Air Cairo","Air China","Air Europa","Air Greenland","Air Mauritius","Air Serbia","Air Seychelles","Air Tahiti Nui","Air Transat","AirAsia","AirAsia X","Air Arabia","Aircalin","Airlink","Allegiant Air","American Eagle","ANA Wings","Arik Air","Arkia","Asky Airlines","Atlantic Airways","Aurigny","Bamboo Airways","Bangkok Airways","Batik Air","Belavia","Biman Bangladesh","Binter Canarias","Blue Air","Breeze Airways","CAL Cargo Airlines","Cape Air","Caribbean Airlines","Cebu Pacific","CemAir","Copa Airlines","Corsair International","Croatia Airlines","Czech Airlines","DAT","Discover Airlines","Donghai Airlines","Drukair","Eastern Airways","Edelweiss Air","EgyptAir","El Al","Enter Air","Ethiopian Airlines","Eurowings","Fiji Airways","FlyArystan","FlyDubai","Flynas","Frontier Airlines","GOL Linhas Aereas","Gulf Air","Hainan Airlines","Hawaiian Airlines","Hong Kong Airlines","Hong Kong Express","IndiGo","ITA Airways","Japan Transocean Air","Jeju Air","JetBlue","Jetstar","Juneyao Air","Kenya Airways","Kulula","LAM Mozambique","Lao Airlines","Level","Loganair","LOT Polish Airlines","Luxair","MIAT Mongolian Airlines","Middle East Airlines","Mokulele Airlines","Norse Atlantic Airways","Norwegian Air Shuttle","Oman Air","Pakistan International Airlines","Peach Aviation","Pegasus Airlines","Philippine Airlines","PLAY","Precision Air","Royal Air Maroc","Royal Brunei Airlines","Royal Jordanian","RwandAir","SAS Scandinavian Airlines","Scoot","Shenzhen Airlines","Skymark Airlines","Smartwings","SriLankan Airlines","Starlux Airlines","Sun Country Airlines","SunExpress","TAP Air Portugal","TAROM","TUI Airways","Tunisair","Ukraine International Airlines","Uzbekistan Airways","VietJet Air","Vietnam Airlines","Volaris","Vueling","WestJet","XiamenAir","ZIPAIR Tokyo","Air Dolomiti","Air Nostrum","Air Macau","Air Niugini","Air Senegal","Air Tanzania","Air Vanuatu","Alliance Airlines","Amaszonas","Andes Lineas Aereas","Azimuth Airlines","Badr Airlines","Berniq Airways","Carpatair","Chair Airlines","China Express Airlines","Conviasa","Daallo Airlines","Eagle Air","Edelweiss","Fastjet","FlySafair","Freebird Airlines","German Airways","Greater Bay Airlines","HiSky","Iraqi Airways","Jazeera Airways","Jet2.com","Kuwait Airways","Lufthansa City Airlines","Mahan Air","Manta Air","Mavi Gok Airlines","Nesma Airlines","Nile Air","Nouvelair","Olympic Air","Paranair","Qingdao Airlines","Qazaq Air","Red Wings Airlines","SalamAir","Sky Airline","Sky Express","SkyUp Airlines","StarFlyer","Tailwind Airlines","Transavia","Ural Airlines","UTair","Uzbekistan Airways","Viva Aerobus","Wideroe","Yemenia","Zambia Airways"
 ];;
 const airlineBrand = {
-"Air Canada":"#d71920","Air France":"#173b70","Air India":"#c51e35","Air New Zealand":"#111111","Alaska Airlines":"#006a8e","American Airlines":"#1b4d8c","ANA All Nippon Airways":"#17479e","Asiana Airlines":"#8a1738","Austrian Airlines":"#d71920","Avianca":"#d71920","Azul Brazilian Airlines":"#0072bc","British Airways":"#172b60","Brussels Airlines":"#e32636","Cathay Pacific":"#006564","China Airlines":"#8b1e5a","China Eastern Airlines":"#c51f35","China Southern Airlines":"#0072bc","Delta Air Lines":"#b51f32","easyJet":"#f36c21","Emirates":"#d71920","Etihad Airways":"#a78b50","EVA Air":"#087d62","Finnair":"#1761a0","Garuda Indonesia":"#006a8e","Iberia":"#d71920","Icelandair":"#00529b","Japan Airlines":"#bd1e2d","KLM":"#00a1de","Korean Air":"#0067a5","LATAM Airlines":"#241f5d","Lufthansa":"#f0c400","Malaysia Airlines":"#003b70","Qantas":"#d71920","Qatar Airways":"#5c1734","Ryanair":"#073590","Saudia":"#006c54","Singapore Airlines":"#f0a12b","Southwest Airlines":"#2b6ca3","SWISS":"#d71920","Thai Airways":"#5c2a70","Turkish Airlines":"#d71920","United Airlines":"#005daa","Virgin Atlantic":"#c8102e","Virgin Australia":"#d71920","Wizz Air":"#c5007f"
+"Azerbaijan Airlines":"#082e6a","Air Canada":"#d71920","Air France":"#173b70","Air India":"#c51e35","Air New Zealand":"#111111","Alaska Airlines":"#006a8e","American Airlines":"#1b4d8c","ANA All Nippon Airways":"#17479e","Asiana Airlines":"#8a1738","Austrian Airlines":"#d71920","Avianca":"#d71920","Azul Brazilian Airlines":"#0072bc","British Airways":"#172b60","Brussels Airlines":"#e32636","Cathay Pacific":"#006564","China Airlines":"#8b1e5a","China Eastern Airlines":"#c51f35","China Southern Airlines":"#0072bc","Delta Air Lines":"#b51f32","easyJet":"#f36c21","Emirates":"#d71920","Etihad Airways":"#a78b50","EVA Air":"#087d62","Finnair":"#1761a0","Garuda Indonesia":"#006a8e","Iberia":"#d71920","Icelandair":"#00529b","Japan Airlines":"#bd1e2d","KLM":"#00a1de","Korean Air":"#0067a5","LATAM Airlines":"#241f5d","Lufthansa":"#f0c400","Malaysia Airlines":"#003b70","Qantas":"#d71920","Qatar Airways":"#5c1734","Ryanair":"#073590","Saudia":"#006c54","Singapore Airlines":"#f0a12b","Southwest Airlines":"#2b6ca3","SWISS":"#d71920","Thai Airways":"#5c2a70","Turkish Airlines":"#d71920","United Airlines":"#005daa","Virgin Atlantic":"#c8102e","Virgin Australia":"#d71920","Wizz Air":"#c5007f"
 };;
 function airlineColor(name){
  if(airlineBrand[name])return airlineBrand[name];
@@ -126,20 +126,17 @@ const airlineSearch=document.getElementById('airlineSearch');
 const liveryStatus=document.getElementById('liveryStatus');
 let api=null,ready=false,originalMaterials=[];
 function logoMarkup(name){
- return '<span class="airline-logo"><img data-airline-logo="'+name.replace(/"/g,'&quot;')+'" alt="'+name.replace(/"/g,'&quot;')+' logo" loading="lazy"></span>';
+ return '<span class="airline-logo"><img data-airline-logo alt="'+name.replace(/"/g,'&quot;')+' logo" loading="lazy"></span>';
 }
-async function loadAirlineLogo(name,img){
- const url='https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=thumbnail&pithumbsize=120&titles='+encodeURIComponent(name)+'&origin=*';
- try{
-  const response=await fetch(url);
-  if(!response.ok)throw new Error('Logo lookup failed');
-  const data=await response.json();
-  const page=Object.values(data.query.pages)[0];
-  if(page&&page.thumbnail&&page.thumbnail.source){
-   img.src=page.thumbnail.source;
-   img.onerror=()=>{img.style.display='none';};
-  }else{img.style.display='none';}
- }catch(error){img.style.display='none';}
+function loadAirlineLogo(name,img){
+ const slug=name.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const apiUrl='https://soaringsymbols.org/api/airlines/'+encodeURIComponent(name)+'/logo.svg';
+ const cdnUrl='https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+slug+'/logo.svg';
+ img.onerror=()=>{
+  img.onerror=()=>{img.style.display='none';};
+  img.src=cdnUrl;
+ };
+ img.src=apiUrl;
 }
 function populateAirlines(filter=''){
  const needle=filter.trim().toLowerCase();
@@ -149,7 +146,7 @@ function populateAirlines(filter=''){
   button.type='button';button.className='airline-option';button.setAttribute('role','option');
   button.setAttribute('aria-selected','false');
   button.innerHTML=logoMarkup(name)+'<span class="airline-name"></span>';
-  button.querySelector('.airline-name').textContent=name;loadAirlineLogo(name,button.querySelector('img[data-airline-logo]'));
+  button.querySelector('.airline-name').textContent=name;loadAirlineLogo(name,button.querySelector('img[data-airline-logo]'));loadAirlineLogo(name,button.querySelector('img[data-airline-logo]'));
   button.addEventListener('click',()=>{
    airlineSelect.querySelectorAll('.airline-option').forEach(el=>el.setAttribute('aria-selected','false'));
    button.setAttribute('aria-selected','true');applyAirlineLivery(name);
@@ -184,24 +181,29 @@ function applyAirlineLivery(name){
  if(!originalMaterials.length){
   api.getMaterialList(function(err,mats){
    if(err||!mats||!mats.length){liveryStatus.textContent='Could not read the aircraft materials.';return;}
-   originalMaterials=mats.map(m=>JSON.parse(JSON.stringify(m)));applyAirlineLivery(name);
+   originalMaterials=mats.map(m=>JSON.parse(JSON.stringify(m)));
+   applyAirlineLivery(name);
   });return;
  }
- const accent=hexOrHslToRgb(airlineColor(name));let changed=0;
- originalMaterials.forEach(source=>{
-  const mat=JSON.parse(JSON.stringify(source)),label=(mat.name||'').toLowerCase();
+ const accent=hexOrHslToRgb(airlineColor(name));
+ const bodyColor=accent.map(c=>Math.min(1,c*.42+.58));
+ let changed=0;
+ const protectedPart=/window|glass|cockpit|windshield|screen|wheel|tyre|tire|rubber|light|lamp/;
+ const exteriorPart=/fuselage|body|aircraft|plane|exterior|livery|tail|fin|vertical|stabilizer|wing|engine|fairing|cowling|pylon/;
+ const eligible=originalMaterials.filter(m=>!protectedPart.test((m.name||'').toLowerCase()));
+ const matched=eligible.filter(m=>exteriorPart.test((m.name||'').toLowerCase()));
+ const targets=matched.length?matched:eligible;
+ targets.forEach(source=>{
+  const mat=JSON.parse(JSON.stringify(source));
+  const label=(mat.name||'').toLowerCase();
   const tail=/tail|fin|vertical|stabilizer/.test(label);
-  const body=/fuselage|body|aircraft|plane|exterior|livery/.test(label);
-  if(/window|glass|cockpit|engine|fan|turbine|metal|wheel|tyre|tire/.test(label))return;
-  if(tail||body){
-   channelColor(mat,tail?accent:[1,1,1]);
-   api.setMaterial(mat,function(){});
-   changed++;
-  }
+  channelColor(mat,tail?accent:bodyColor);
+  api.setMaterial(mat,function(){});
+  changed++;
  });
  liveryStatus.textContent=changed
-  ?name+' colour preview applied ('+changed+' material(s)). Logos and exact stripe graphics are not included.'
-  :name+' selected, but this model has no identifiable fuselage/tail materials. A texture-mapped livery is needed.';
+  ?name+' colour livery preview applied to '+changed+' aircraft material(s). This is a colour preview; exact airline decals and stripe textures need model-specific texture maps.'
+  :'Could not find editable aircraft materials for '+name+'.';
 }
 
 document.getElementById('changePlane').addEventListener('click',()=>{
