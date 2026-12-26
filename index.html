@@ -131,12 +131,22 @@ function logoMarkup(name){
 }
 function airlineSlug(name){
  const aliases={
-  "ANA All Nippon Airways":"ana",
-  "GOL Linhas Aereas":"gol",
-  "AeroMexico":"aeromexico",
+  "ANA All Nippon Airways":"all-nippon-airways",
+  "LATAM Airlines":"latam-airlines-chile",
+  "SWISS":"swiss-international-air-lines",
+  "Thai Airways":"thai-airways-international",
+  "Air Baltic":"airbaltic",
+  "AirAsia X":"airasia",
+  "American Eagle":"american-airlines",
+  "Aurigny":"aurigny-air-services",
   "Biman Bangladesh":"biman-bangladesh-airlines",
-  "Hainan Airlines":"hainan-airlines",
-  "AirAsia X":"airasia-x"
+  "Hong Kong Express":"hk-express",
+  "Japan Transocean Air":"japan-airlines",
+  "JetBlue":"jetblue-airways",
+  "SAS Scandinavian Airlines":"scandinavian-airlines",
+  "Jet2.com":"jet2com",
+  "Lufthansa City Airlines":"lufthansa",
+  "Viva Aerobus":"viva"
  };
  return aliases[name]||name.normalize('NFKD').replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 }
