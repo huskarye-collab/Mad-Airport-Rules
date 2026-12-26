@@ -135,7 +135,7 @@ function logoMarkup(name){
  if(name==='Emirates')return '<span class="airline-logo emirates">Emirates</span>';
  if(name==='Lufthansa')return '<span class="airline-logo lufthansa">✦</span>';
  if(name==='British Airways')return '<span class="airline-logo british-airways">BA</span>';
- const initials=name.split(/\\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+ const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
  const color=airlineBrand[name]||'#315a7d';
  return '<span class="airline-logo" style="color:'+color+'">'+initials+'</span>';
 }
