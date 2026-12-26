@@ -29,6 +29,23 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .sim-controls{padding:13px}.plane-search{display:flex;align-items:center;gap:8px;background:#071727;border:1px solid #34516d;border-radius:11px;padding:5px 6px 5px 11px}.plane-search span{color:#79dce8}.plane-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:.87rem}.plane-search button{border:0;border-radius:8px;padding:9px 12px;background:#72dce8;color:#062035;font-weight:900;font-size:.72rem}.state-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}.state-row label{color:#9db6cc;font-size:.68rem;letter-spacing:.1em;font-weight:800}.state-row select{max-width:58%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:8px;font:inherit;font-size:.8rem}.sim-hint{text-align:center;color:#8ca8c1;font-size:.68rem;margin-top:10px}
 @media(max-width:760px){#aircraft3d{height:245px}.sim-top{font-size:.6rem}}
 
+
+/* Reliable visual flight-state animation: runs on the embedded viewer itself,
+   so it does not depend on Sketchfab exposing a movable model node. */
+#aircraft3d iframe{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
+#aircraft3d.state-ground iframe{animation:none;transform:none}
+#aircraft3d.state-taxi iframe{animation:madrTaxi 2.2s ease-in-out infinite}
+#aircraft3d.state-flying iframe{animation:madrCruise 4.8s ease-in-out infinite}
+#aircraft3d.state-takeoff iframe{animation:madrTakeoff 4.2s ease-in-out 1}
+#aircraft3d.state-landing iframe{animation:madrLanding 4.2s ease-in-out 1}
+#aircraft3d.state-stall iframe{animation:madrStall 3.6s ease-in-out 1}
+@keyframes madrTaxi{0%,100%{transform:translateX(-1.2%) translateY(0) scale(1.015)}50%{transform:translateX(1.2%) translateY(-.5%) scale(1.025)}}
+@keyframes madrCruise{0%,100%{transform:translateY(0) scale(1.025) rotate(.15deg)}50%{transform:translateY(-1.2%) scale(1.04) rotate(-.15deg)}}
+@keyframes madrTakeoff{0%{transform:translateY(1%) scale(1.02) rotate(0)}45%{transform:translateY(-3%) scale(1.075) rotate(-1.2deg)}100%{transform:translateY(-5%) scale(1.1) rotate(-1.8deg)}}
+@keyframes madrLanding{0%{transform:translateY(-5%) scale(1.1) rotate(-1.8deg)}65%{transform:translateY(-1%) scale(1.045) rotate(.5deg)}100%{transform:translateY(0) scale(1.02) rotate(0)}}
+@keyframes madrStall{0%,100%{transform:translateY(0) rotate(0) scale(1.02)}35%{transform:translateY(2%) rotate(1.4deg) scale(1.04)}65%{transform:translateY(-1%) rotate(-1deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#aircraft3d iframe{animation:none!important;transform:none!important}}
+
 </style>
 </head>
 <body>
