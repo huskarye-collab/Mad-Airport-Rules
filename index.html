@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
   <div class="sim-top"><span class="live-dot"></span><b>MAD AIRPORT 3D FLIGHT DECK</b><span id="simStatusText">3D AIRCRAFT</span></div>
   <div id="aircraft3d" aria-label="Interactive Boeing 777-300ER 3D aircraft viewer"><iframe id="sketchfabViewer" title="Boeing 777-300ER by hakai315" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><div class="sim-overlay" id="simOverlay">HAKAI 3D MODEL · INTERACTIVE VIEWER</div></div>
   <div class="sim-controls">
-    <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777" placeholder="Type an aircraft…"><datalist id="planeChoices"><option>Boeing 737</option><option>Boeing 747</option><option>Boeing 777</option><option>Boeing 787</option><option>Airbus A320</option><option>Airbus A330</option><option>Airbus A350</option><option>Airbus A380</option><option>Concorde</option></datalist><button id="changePlane">LOAD</button></label>
+    <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777-300ER" placeholder="Only installed model: Boeing 777-300ER" aria-label="Installed aircraft model"><datalist id="planeChoices"><option>Boeing 777-300ER</option></datalist><button id="changePlane" type="button">RELOAD</button></label>
     <div class="livery-tools">
       <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false"><span class="livery-button-label">✈ Choose airline · 150+</span></button>
       <div class="livery-panel" id="airlinePickerPanel" hidden>
@@ -85,8 +85,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div>
 <div class="grid" style="margin-top:16px"><article class="card"><div class="num">STAFF</div><h3>Staff conduct</h3><p>Staff must be fair, respectful and consistent. Moderation tools must never be used for personal disputes or retaliation.</p></article><article class="card"><div class="num">MODERATION</div><h3>Warnings & appeals</h3><p>Rule violations may lead to a reminder, warning, timeout, kick or ban depending on severity and context. Appeals should be respectful and submitted through the server's available staff process.</p></article><article class="card"><div class="num">MATCHES</div><h3>Match fairness</h3><p>Follow the host's match rules, respect results and report suspected problems with clear information rather than starting arguments.</p></article></div>
 <p class="note">These rules are a community guide. Discord's Terms of Service and Community Guidelines also apply.</p></div></section>
-<section id="search"><div class="wrap"><div class="eyebrow">Discover aviation</div><h2>AI Search</h2><p style="color:var(--muted)">Search the web for aircraft, airports, airlines and aviation topics.</p><form class="searchbox" id="searchForm"><input id="query" type="search" placeholder="Search aircraft, airlines, airports…" required><button type="submit">Search ↗</button></form><div class="results" id="results" aria-live="polite"></div><p class="note">Search opens live web results. An AI Overview powered by Gemini and GPT-6 needs a secure server connection; no API keys are placed in this public website.</p></div></section>
-<section id="gallery"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Aircraft collection</div><h2>Aircraft Gallery</h2><p>Choose an aircraft to find photographs and available high-resolution downloads.</p></div></div><div class="gallery">
+<section id="search"><div class="wrap"><div class="eyebrow">Discover aviation</div><h2>Aviation Web Search</h2><p style="color:var(--muted)">Search the web for aircraft, airports, airlines and aviation topics.</p><form class="searchbox" id="searchForm"><input id="query" type="search" placeholder="Search aircraft, airlines, airports…" required><button type="submit">Search web ↗</button></form><div class="results" id="results" aria-live="polite"></div><p class="note">This opens live Google web results. Gemini + GPT-6 AI summaries are not connected yet; this page does not claim to provide an AI Overview until a secure AI service is configured.</p></div></section>
+<section id="gallery"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Aircraft collection</div><h2>Aircraft Gallery</h2><p>Browse aircraft photo collections. Open each original file to check its actual resolution and licence before downloading.</p></div></div><div class="gallery">
 <div class="aircraft"><h3>Airbus A320</h3><p>Short- to medium-haul airliner</p><a href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Airbus%20A320" target="_blank" rel="noopener">View photos & downloads ↗</a></div>
 <div class="aircraft"><h3>Airbus A350</h3><p>Long-range widebody airliner</p><a href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Airbus%20A350" target="_blank" rel="noopener">View photos & downloads ↗</a></div>
 <div class="aircraft"><h3>Boeing 737</h3><p>Popular narrowbody airliner</p><a href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Boeing%20737" target="_blank" rel="noopener">View photos & downloads ↗</a></div>
@@ -96,12 +96,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div><p class="note">Photo pages show each file's available resolution and licence. A 4K download is only available when the original file is actually 4K or larger; check attribution and licence terms before reuse.</p></div></section>
 <section id="community"><div class="wrap"><div class="callout"><div><div class="eyebrow">Join the community</div><h2 style="margin:4px 0">Ready for departure?</h2><p>Connect with the Mad Airport community on Discord.</p></div><a class="btn primary" href="https://discord.gg/WBRjWgzCtf" target="_blank" rel="noopener">Open Discord ↗</a></div></div></section>
 </main>
-<footer><div class="wrap foot"><span>© 2026 Mad Airport</span><span>Built for the Mad Airport community • Powered by Gemini + GPT-6 concept</span></div></footer>
+<footer><div class="wrap foot"><span>© 2026 Mad Airport</span><span>Built for the Mad Airport community • Gemini + GPT-6 integration planned</span></div></footer>
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');
 menu.addEventListener('click',()=>nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('query').value.trim();if(!q)return;const box=document.getElementById('results');const url='https://www.google.com/search?q='+encodeURIComponent(q+' aviation');box.innerHTML='<strong>Search results for: </strong>'+escapeText(q)+'<p>Opening live web results in a new tab…</p><a href="'+url+'" target="_blank" rel="noopener">Continue to search ↗</a>';box.classList.add('show');window.open(url,'_blank','noopener');});
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('query').value.trim();if(!q)return;const box=document.getElementById('results');const url='https://www.google.com/search?q='+encodeURIComponent(q+' aviation');box.innerHTML='<strong>Web results for: </strong>'+escapeText(q)+'<p>Use the link below to open the live search results.</p><a href="'+url+'" target="_blank" rel="noopener noreferrer">Open Google results ↗</a>';box.classList.add('show');});
 function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
 
@@ -321,14 +321,17 @@ function applyAirlineLivery(name){
 
 document.getElementById('changePlane').addEventListener('click',()=>{
  const name=planeInput.value.trim();
- if(!/boeing\s*777|777-?300(?:er)?/i.test(name)){
-  alert('Only the Boeing 777-300ER model is currently installed in this viewer.');planeInput.value='Boeing 777';return;
+ if(!/boeing\s*777(?:-?300(?:er)?)?/i.test(name)){
+  liveryStatus.textContent='That aircraft model is not installed yet. The available 3D model is Boeing 777-300ER.';
+  planeInput.value='Boeing 777-300ER';return;
  }
- planeInput.value='Boeing 777';
+ planeInput.value='Boeing 777-300ER';
+ statusText.textContent=ready?'READY':'LOADING';
+ liveryStatus.textContent=ready?'Boeing 777-300ER is already loaded in the 3D viewer.':'The Boeing 777-300ER viewer is still loading.';
 });
 planeInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('changePlane').click();});
 function startViewer(){
- if(!window.Sketchfab){setTimeout(startViewer,250);return;}
+ if(!window.Sketchfab){statusText.textContent='3D VIEWER UNAVAILABLE';return;}
  const client=new Sketchfab(iframe);
  client.init('322e7961d2024bba834887878d2d49a2',{
   autostart:1,ui_theme:'dark',ui_infos:0,ui_controls:1,
