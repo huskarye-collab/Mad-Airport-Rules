@@ -187,6 +187,46 @@ async function loadAirlineLogo(name,img){
   img.src='./assets/airlines/air-cairo.png';
   return;
  }
+ // Verified Commons logo files from Pelgrim's published airline-logo credits.
+ const sourcedLogos={
+  'AirAsia X':'AirAsia_X_Logo.svg',
+  'Aircalin':'Aircalin_wordmark.svg',
+  'Arik Air':'Arik_Air_logo.svg',
+  'Arkia':'Arkia_Israeli_logo.svg',
+  'Aurigny':'Aurigny_logo.svg',
+  'Biman Bangladesh':'Biman_Airlines_logo.svg',
+  'Caribbean Airlines':'Caribbean_Airlines_logo.png',
+  'Conviasa':'Conviasa_Logo.svg',
+  'Croatia Airlines':'Croatia_Airlines_2024_logo.svg',
+  'Czech Airlines':'Czech_Airlines_Logo.svg',
+  'Discover Airlines':'Logo_Discover_Airlines.svg',
+  'Edelweiss Air':'Edelweiss_Air_wordmark.svg',
+  'Enter Air':'Enter_Air_logo.svg',
+  'Fastjet':'Fastjet_Logo.svg',
+  'Freebird Airlines':'Freebird_Airlines_Logo_(2021).svg',
+  'HiSky':'HiSky_Logo.png',
+  'Iraqi Airways':'Iraqi_Airways_Logo.svg',
+  'JetBlue':'JetBlue_Airways_Logo.svg',
+  'Norse Atlantic Airways':'Norse.svg',
+  'Nouvelair':'Nouvelair_Logo.svg',
+  'Qazaq Air':'Vietjet_Qazaqstan_logo.svg',
+  'Sky Airline':'Sky_Airline_Logo.svg',
+  'Sky Express':'Sky_Express_(Greece)_logo.svg',
+  'Skymark Airlines':'Skymark_Airlines_Logo.svg',
+  'Smartwings':'Smartwings_logo.svg',
+  'StarFlyer':'StarFlyer_logo.svg',
+  'SunExpress':'SunExpress_Logo.svg',
+  'Tailwind Airlines':'Tailwind_Airlines_Logo.svg',
+  'UTair':'Utair_logo.svg',
+  'Ural Airlines':'Logo_of_the_Ural_Airlines.svg',
+  'Wideroe':'Wideroe_logo_2002.svg',
+  'ZIPAIR Tokyo':'ZIPAIR_logo.svg',
+  'Air Senegal':'Air_Senegal_Logo.png'
+ };
+ if(sourcedLogos[name]){
+  img.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(sourcedLogos[name]).replace(/%2F/g,'/');
+  return;
+ }
  // Aeroflot's current English/Russian wordmark from its 2025 logo guide,
  // rather than the historical winged emblem.
  if(name==='Aeroflot'){
