@@ -167,7 +167,7 @@ function applyState(next){
  stateSelect.value=state;
  setStatus(labels[state]);
  document.getElementById('aircraft3d').className='state-'+state;
- if(baseMatrix)runState(state,sequence);
+ // CSS animation drives the visible viewer reliably without Sketchfab node access.
 }
 stateSelect.addEventListener('change',()=>applyState(stateSelect.value));
 document.getElementById('changePlane').addEventListener('click',()=>{
