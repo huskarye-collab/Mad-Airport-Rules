@@ -35,7 +35,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .livery-button-label{position:relative;z-index:2;text-shadow:0 0 10px #b4f5ff88}
 @keyframes liveryGlow{0%,100%{box-shadow:0 0 7px #27c9ff88,0 0 17px #27c9ff55,inset 0 0 10px #53d8ff22}50%{box-shadow:0 0 13px #27c9ffdd,0 0 30px #27c9ff99,0 0 44px #27c9ff44,inset 0 0 15px #53d8ff44}}
 .logo-orbit{position:absolute;z-index:3;inset:0;pointer-events:none}
-.orbit-mark{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:58px;height:34px;padding:4px;border-radius:7px;background:transparent;box-shadow:none;animation:logoOutlineLap 9s linear infinite}.orbit-mark img{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+.orbit-mark{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:58px;height:34px;padding:4px;border-radius:7px;background:transparent;box-shadow:none;animation:logoOutlineLap 9s linear infinite}.orbit-mark img{display:block;width:100%;height:100%;object-fit:contain;background:transparent;filter:brightness(1.65) contrast(1.2) drop-shadow(0 0 7px #8eeaff)}
 @keyframes logoOutlineLap{
  0%{transform:translate(-50%,-50%) translate(-68px,-32px)}
  12%{transform:translate(-50%,-50%) translate(68px,-32px)}
@@ -48,9 +48,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
  68%{transform:translate(-50%,-50%) translate(-68px,-32px)}
  100%{transform:translate(-50%,-50%) translate(-68px,-32px)}
 }
-.orbit-emirates{animation-delay:0s}
-.orbit-lufthansa{width:43px;height:43px;padding:4px;border:0;border-radius:50%;animation-delay:-3s}
-.orbit-ba{width:54px;height:31px;animation-delay:-6s}
+.orbit-emirates{animation:logoOutlineLap 9s linear 0s infinite!important;will-change:transform}
+.orbit-lufthansa{width:52px;height:52px;padding:4px;border:0;border-radius:50%;animation:logoOutlineLap 9s linear -3s infinite!important;will-change:transform}.orbit-lufthansa img{filter:brightness(2.1) contrast(1.25) saturate(1.35) drop-shadow(0 0 10px #fff) drop-shadow(0 0 13px #62dfff)}
+.orbit-ba{width:54px;height:31px;animation:logoOutlineLap 9s linear -6s infinite!important;will-change:transform}
 .livery-panel{margin-top:9px;padding:12px;border:1px solid #34516d;border-radius:13px;background:#071727}.livery-panel[hidden]{display:none}.livery-panel input{width:100%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:10px;font:inherit}
 .airline-results{margin-top:8px;max-height:230px;overflow:auto;display:grid;gap:5px}
 .airline-option{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid #29435e;border-radius:9px;background:#102b44;color:#eef6ff;text-align:left;font:inherit;font-size:.82rem;cursor:pointer}
