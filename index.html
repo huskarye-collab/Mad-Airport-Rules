@@ -34,12 +34,23 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .livery-toggle{position:relative;width:auto;min-width:190px;min-height:42px;padding:9px 18px;font-size:.82rem;border-radius:11px;overflow:visible;background:linear-gradient(110deg,#174d70,#15314b);color:#eaf8ff;border:1px solid #61d9f2;cursor:pointer;isolation:isolate;box-shadow:0 0 8px #27c9ff99,0 0 20px #27c9ff66,inset 0 0 12px #53d8ff22;animation:liveryGlow 2.2s ease-in-out infinite}
 .livery-button-label{position:relative;z-index:2;text-shadow:0 0 10px #b4f5ff88}
 @keyframes liveryGlow{0%,100%{box-shadow:0 0 7px #27c9ff88,0 0 17px #27c9ff55,inset 0 0 10px #53d8ff22}50%{box-shadow:0 0 13px #27c9ffdd,0 0 30px #27c9ff99,0 0 44px #27c9ff44,inset 0 0 15px #53d8ff44}}
-.logo-orbit{position:absolute;z-index:3;inset:-28px -28px;pointer-events:none;animation:logoOrbit 9s linear infinite}
-@keyframes logoOrbit{to{transform:rotate(360deg)}}
-.orbit-mark{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:58px;height:34px;padding:4px;border-radius:7px;background:transparent;box-shadow:none;transform-origin:center}.orbit-mark img{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
-.orbit-emirates{transform:translate(-50%,-50%) translateY(-42px)}
-.orbit-lufthansa{width:43px;height:43px;padding:4px;border:0;border-radius:50%;transform:translate(-50%,-50%) translateX(112px)}
-.orbit-ba{width:54px;height:31px;transform:translate(-50%,-50%) translateY(42px)}
+.logo-orbit{position:absolute;z-index:3;inset:0;pointer-events:none}
+.orbit-mark{position:absolute;display:grid;place-items:center;left:50%;top:50%;width:58px;height:34px;padding:4px;border-radius:7px;background:transparent;box-shadow:none;animation:logoOutlineLap 9s linear infinite}.orbit-mark img{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+@keyframes logoOutlineLap{
+ 0%{transform:translate(-50%,-50%) translate(-68px,-32px)}
+ 12%{transform:translate(-50%,-50%) translate(68px,-32px)}
+ 17%{transform:translate(-50%,-50%) translate(108px,-18px)}
+ 25%{transform:translate(-50%,-50%) translate(108px,18px)}
+ 30%{transform:translate(-50%,-50%) translate(68px,32px)}
+ 50%{transform:translate(-50%,-50%) translate(-68px,32px)}
+ 55%{transform:translate(-50%,-50%) translate(-108px,18px)}
+ 63%{transform:translate(-50%,-50%) translate(-108px,-18px)}
+ 68%{transform:translate(-50%,-50%) translate(-68px,-32px)}
+ 100%{transform:translate(-50%,-50%) translate(-68px,-32px)}
+}
+.orbit-emirates{animation-delay:0s}
+.orbit-lufthansa{width:43px;height:43px;padding:4px;border:0;border-radius:50%;animation-delay:-3s}
+.orbit-ba{width:54px;height:31px;animation-delay:-6s}
 .livery-panel{margin-top:9px;padding:12px;border:1px solid #34516d;border-radius:13px;background:#071727}.livery-panel[hidden]{display:none}.livery-panel input{width:100%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:10px;font:inherit}
 .airline-results{margin-top:8px;max-height:230px;overflow:auto;display:grid;gap:5px}
 .airline-option{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid #29435e;border-radius:9px;background:#102b44;color:#eef6ff;text-align:left;font:inherit;font-size:.82rem;cursor:pointer}
@@ -50,7 +61,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .airline-logo.british-airways{color:#173b70;font-size:12px;font-style:italic;text-shadow:2px 1px #d71920}
 .airline-name{flex:1}
 .livery-status{color:#8fe3e9;font-size:.78rem;margin:9px 0 5px}.livery-panel small{display:block;color:#91a9bf;font-size:.68rem;line-height:1.45}
-@media(max-width:480px){.livery-toggle{min-width:174px;padding:8px 13px;font-size:.76rem}.orbit-lufthansa{transform:translate(-50%,-50%) translateX(98px)}}
+@media(max-width:480px){.livery-toggle{min-width:174px;padding:8px 13px;font-size:.76rem}.orbit-emirates{animation-name:logoOutlineLapMobile}.orbit-lufthansa{animation-name:logoOutlineLapMobile}.orbit-ba{animation-name:logoOutlineLapMobile}}\n@keyframes logoOutlineLapMobile{0%{transform:translate(-50%,-50%) translate(-60px,-31px)}12%{transform:translate(-50%,-50%) translate(60px,-31px)}17%{transform:translate(-50%,-50%) translate(98px,-17px)}25%{transform:translate(-50%,-50%) translate(98px,17px)}30%{transform:translate(-50%,-50%) translate(60px,31px)}50%{transform:translate(-50%,-50%) translate(-60px,31px)}55%{transform:translate(-50%,-50%) translate(-98px,17px)}63%{transform:translate(-50%,-50%) translate(-98px,-17px)}68%,100%{transform:translate(-50%,-50%) translate(-60px,-31px)}}
 @media(prefers-reduced-motion:reduce){.livery-toggle,.logo-orbit{animation:none!important}}
 
 </style>
