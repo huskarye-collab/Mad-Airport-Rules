@@ -150,7 +150,16 @@ function airlineSlug(name){
  };
  return aliases[name]||name.normalize('NFKD').replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 }
+const logoObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(!entry.isIntersecting)return;
+  const img=entry.target;logoObserver.unobserve(img);
+  loadAirlineLogo(img.dataset.airlineName,img);
+ });
+},{root:airlineSelect,rootMargin:'100px'});
 function loadAirlineLogo(name,img){
+ if(img.dataset.loaded==='yes')return;
+ img.dataset.loaded='yes';
  const fallback=img.parentElement.querySelector('.airline-fallback');
  const slug=airlineSlug(name);
  const candidates=[
@@ -160,12 +169,26 @@ function loadAirlineLogo(name,img){
   'https://unpkg.com/soaring-symbols@0.6/dist/airlines/'+slug+'/icon.svg'
  ];
  let attempt=0;
- fallback.hidden=true;
- img.hidden=false;
+ fallback.hidden=true;img.hidden=false;
+ const useFallback=()=>{img.hidden=true;fallback.hidden=false;};
+ const tryCommons=async()=>{
+  try{
+   const q=name+' airline logo';
+   const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=180&format=json&origin=*';
+   const response=await fetch(url);
+   if(!response.ok)throw new Error('Commons search failed');
+   const data=await response.json();
+   const pages=Object.values(data.query?.pages||{});
+   const best=pages.find(p=>/logo|roundel|symbol|emblem/i.test(p.title||''))||pages[0];
+   const image=best?.imageinfo?.[0]?.thumburl||best?.imageinfo?.[0]?.url;
+   if(!image)throw new Error('No matching logo');
+   img.onerror=useFallback;img.src=image;
+  }catch(_){useFallback();}
+ };
  img.onerror=()=>{
   attempt++;
   if(attempt<candidates.length){img.src=candidates[attempt];}
-  else{img.hidden=true;fallback.hidden=false;}
+  else{tryCommons();}
  };
  img.src=candidates[attempt];
 }
@@ -177,7 +200,7 @@ function populateAirlines(filter=''){
   button.type='button';button.className='airline-option';button.setAttribute('role','option');
   button.setAttribute('aria-selected','false');
   button.innerHTML=logoMarkup(name)+'<span class="airline-name"></span>';
-  button.querySelector('.airline-name').textContent=name;loadAirlineLogo(name,button.querySelector('img[data-airline-logo]'));
+  button.querySelector('.airline-name').textContent=name;const logo=button.querySelector('img[data-airline-logo]');logo.dataset.airlineName=name;logoObserver.observe(logo);
   button.addEventListener('click',()=>{
    airlineSelect.querySelectorAll('.airline-option').forEach(el=>el.setAttribute('aria-selected','false'));
    button.setAttribute('aria-selected','true');applyAirlineLivery(name);
