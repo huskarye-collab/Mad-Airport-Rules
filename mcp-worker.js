@@ -43,13 +43,13 @@ export default {
         if (!response.ok) return json(result(body.id,{isError:true,content:[{type:"text",text:"Could not read public homepage: HTTP "+response.status}]}));
         const html=await response.text();
         if (name==="read_mad_airport_homepage") {
-          const visible=html.replace(/<script[\\s\\S]*?<\\/script>/gi," ").replace(/<style[\\s\\S]*?<\\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\\s+/g," ").trim();
+          const visible=html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
           return json(result(body.id,{content:[{type:"text",text:visible.slice(0,12000)}]}));
         }
         const query=String(args.query||"").toLowerCase();
         if (!query || query.length>120) return json(error(body.id,-32602,"Provide a search query between 1 and 120 characters"));
-        const matches=html.split(/\\r?\\n/).flatMap((line,i)=>line.toLowerCase().includes(query)?["Line "+(i+1)+": "+line.replace(/<[^>]+>/g," ").trim().slice(0,500)]:[]).slice(0,20);
-        return json(result(body.id,{content:[{type:"text",text:matches.length?matches.join("\\n"):"No matches found in index.html."}]}));
+        const matches=html.split(/\r?\n/).flatMap((line,i)=>line.toLowerCase().includes(query)?["Line "+(i+1)+": "+line.replace(/<[^>]+>/g," ").trim().slice(0,500)]:[]).slice(0,20);
+        return json(result(body.id,{content:[{type:"text",text:matches.length?matches.join("\n"):"No matches found in index.html."}]}));
       }
       return json(error(body.id,-32602,"Unknown tool"));
     }
