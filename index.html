@@ -26,25 +26,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 .sim-overlay{position:absolute;left:12px;bottom:9px;color:#d5e8f8a8;font-size:9px;letter-spacing:.13em;pointer-events:none;text-shadow:0 1px 4px #000}
 .model-credit{padding:9px 13px;border-top:1px solid #ffffff17;color:#9fb7cb;font-size:.73rem;text-align:center}
 .model-credit a{color:#83dce8;text-decoration:underline;font-weight:800}
-.sim-controls{padding:13px}.plane-search{display:flex;align-items:center;gap:8px;background:#071727;border:1px solid #34516d;border-radius:11px;padding:5px 6px 5px 11px}.plane-search span{color:#79dce8}.plane-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:.87rem}.plane-search button{border:0;border-radius:8px;padding:9px 12px;background:#72dce8;color:#062035;font-weight:900;font-size:.72rem}.state-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}.state-row label{color:#9db6cc;font-size:.68rem;letter-spacing:.1em;font-weight:800}.state-row select{max-width:58%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:8px;font:inherit;font-size:.8rem}.sim-hint{text-align:center;color:#8ca8c1;font-size:.68rem;margin-top:10px}
+.sim-controls{padding:13px}.plane-search{display:flex;align-items:center;gap:8px;background:#071727;border:1px solid #34516d;border-radius:11px;padding:5px 6px 5px 11px}.plane-search span{color:#79dce8}.plane-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;font-size:.87rem}.plane-search button{border:0;border-radius:8px;padding:9px 12px;background:#72dce8;color:#062035;font-weight:900;font-size:.72rem}.state-row label{color:#9db6cc;font-size:.68rem;letter-spacing:.1em;font-weight:800}.state-row select{max-width:58%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:8px;font:inherit;font-size:.8rem}.sim-hint{text-align:center;color:#8ca8c1;font-size:.68rem;margin-top:10px}
 @media(max-width:760px){#aircraft3d{height:245px}.sim-top{font-size:.6rem}}
-
-
-/* Reliable visual flight-state animation: runs on the embedded viewer itself,
-   so it does not depend on Sketchfab exposing a movable model node. */
-#aircraft3d iframe{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
-#aircraft3d.state-ground iframe{animation:none;transform:none}
-#aircraft3d.state-taxi iframe{animation:madrTaxi 2.2s ease-in-out infinite}
-#aircraft3d.state-flying iframe{animation:madrCruise 4.8s ease-in-out infinite}
-#aircraft3d.state-takeoff iframe{animation:madrTakeoff 4.2s ease-in-out 1}
-#aircraft3d.state-landing iframe{animation:madrLanding 4.2s ease-in-out 1}
-#aircraft3d.state-stall iframe{animation:madrStall 3.6s ease-in-out 1}
-@keyframes madrTaxi{0%,100%{transform:translateX(-1.2%) translateY(0) scale(1.015)}50%{transform:translateX(1.2%) translateY(-.5%) scale(1.025)}}
-@keyframes madrCruise{0%,100%{transform:translateY(0) scale(1.025) rotate(.15deg)}50%{transform:translateY(-1.2%) scale(1.04) rotate(-.15deg)}}
-@keyframes madrTakeoff{0%{transform:translateY(1%) scale(1.02) rotate(0)}45%{transform:translateY(-3%) scale(1.075) rotate(-1.2deg)}100%{transform:translateY(-5%) scale(1.1) rotate(-1.8deg)}}
-@keyframes madrLanding{0%{transform:translateY(-5%) scale(1.1) rotate(-1.8deg)}65%{transform:translateY(-1%) scale(1.045) rotate(.5deg)}100%{transform:translateY(0) scale(1.02) rotate(0)}}
-@keyframes madrStall{0%,100%{transform:translateY(0) rotate(0) scale(1.02)}35%{transform:translateY(2%) rotate(1.4deg) scale(1.04)}65%{transform:translateY(-1%) rotate(-1deg) scale(1.04)}}
-@media(prefers-reduced-motion:reduce){#aircraft3d iframe{animation:none!important;transform:none!important}}
 
 
 .livery-tools{margin-top:12px}.livery-toggle{width:100%;background:linear-gradient(110deg,#174d70,#15314b);color:#eaf8ff;border-color:#3c6a88;cursor:pointer}.livery-panel{margin-top:9px;padding:12px;border:1px solid #34516d;border-radius:13px;background:#071727}.livery-panel[hidden]{display:none}.livery-panel input,.livery-panel select{width:100%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:10px;font:inherit}.livery-panel select{margin-top:8px;min-height:150px}.livery-panel option{padding:6px}.livery-status{color:#8fe3e9;font-size:.78rem;margin:9px 0 5px}.livery-panel small{display:block;color:#91a9bf;font-size:.68rem;line-height:1.45}
@@ -56,11 +39,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <main id="home">
 <div class="wrap hero"><div><div class="eyebrow">Mad Airport • Community Hub</div><h1>Fly smart.<br><span>Play fair.</span></h1><p>Welcome to Mad Airport — the official home for Mad Airport community rules, aviation discovery and helpful search tools. Keep the skies friendly for everyone.</p><div class="actions"><a class="btn primary" href="#rules">Read the rules ↓</a><a class="btn" href="https://discord.gg/WBRjWgzCtf" target="_blank" rel="noopener">Join Discord ↗</a></div></div>
 <div class="sim-panel">
-  <div class="sim-top"><span class="live-dot"></span><b>MAD AIRPORT 3D FLIGHT DECK</b><span id="simStatusText">AIRBORNE</span></div>
-  <div id="aircraft3d" class="state-flying" aria-label="Interactive Boeing 777-300ER 3D aircraft viewer"><iframe id="sketchfabViewer" title="Boeing 777-300ER by hakai315" src="https://sketchfab.com/models/322e7961d2024bba834887878d2d49a2/embed?api=1&amp;autostart=1&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_controls=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><div class="sim-overlay" id="simOverlay">HAKAI 3D MODEL · MAD AIRPORT FLIGHT ANIMATION</div></div>
+  <div class="sim-top"><span class="live-dot"></span><b>MAD AIRPORT 3D FLIGHT DECK</b><span id="simStatusText">3D AIRCRAFT</span></div>
+  <div id="aircraft3d" aria-label="Interactive Boeing 777-300ER 3D aircraft viewer"><iframe id="sketchfabViewer" title="Boeing 777-300ER by hakai315" src="https://sketchfab.com/models/322e7961d2024bba834887878d2d49a2/embed?api=1&amp;autostart=1&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_controls=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><div class="sim-overlay" id="simOverlay">HAKAI 3D MODEL · AIRLINE LIVERY PREVIEW</div></div>
   <div class="sim-controls">
     <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777" placeholder="Type an aircraft…"><datalist id="planeChoices"><option>Boeing 737</option><option>Boeing 747</option><option>Boeing 777</option><option>Boeing 787</option><option>Airbus A320</option><option>Airbus A330</option><option>Airbus A350</option><option>Airbus A380</option><option>Concorde</option></datalist><button id="changePlane">LOAD</button></label>
-    <div class="state-row"><label for="flightState">AIRCRAFT STATE</label><select id="flightState"><option value="flying">Flying</option><option value="ground">On ground</option><option value="taxi">Taxi</option><option value="takeoff">Takeoff</option><option value="landing">Landing</option><option value="stall">Stall demonstration</option></select></div>
     <div class="livery-tools">
       <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false">✈ Choose airline livery · 150+</button>
       <div class="livery-panel" id="airlinePickerPanel" hidden>
@@ -70,7 +52,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
         <small>Colour preview only. Exact logos, lettering and stripe placement require a matching aircraft texture.</small>
       </div>
     </div>
-    <div class="sim-hint">Drag to rotate · Pinch or scroll to zoom · Choose a state to change the aircraft attitude and scene</div>
+    <div class="sim-hint">Drag to rotate · Pinch or scroll to zoom · Choose an airline to preview its colours</div>
   </div>
 </div></div>
 <section id="rules"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Community standards</div><h2>Mad Airport Rules</h2><p>Everyone is expected to follow these rules in the server and during matches.</p></div></div><div class="rule-list">
@@ -109,19 +91,14 @@ function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 (function(){
 const iframe=document.getElementById('sketchfabViewer');
 const statusText=document.getElementById('simStatusText');
-const stateSelect=document.getElementById('flightState');
 const planeInput=document.getElementById('planeInput');
-const labels={flying:'AIRBORNE',ground:'ON GROUND',taxi:'TAXIING',takeoff:'TAKEOFF',landing:'LANDING',stall:'STALL DEMO'};
-let api=null,state='flying',sequence=0,ready=false,aircraftNode=null,baseMatrix=null,unit=1;
-let animationTimer=null;
-
 const airlineNames = [
 "Air Canada","Air France","Air India","Air New Zealand","Alaska Airlines","American Airlines","ANA All Nippon Airways","Asiana Airlines","Austrian Airlines","Avianca","Azul Brazilian Airlines","British Airways","Brussels Airlines","Cathay Pacific","China Airlines","China Eastern Airlines","China Southern Airlines","Delta Air Lines","easyJet","Emirates","Etihad Airways","EVA Air","Finnair","Garuda Indonesia","Iberia","Icelandair","Japan Airlines","KLM","Korean Air","LATAM Airlines","Lufthansa","Malaysia Airlines","Qantas","Qatar Airways","Ryanair","Saudia","Singapore Airlines","Southwest Airlines","SWISS","Thai Airways","Turkish Airlines","United Airlines","Virgin Atlantic","Virgin Australia","Wizz Air",
 "Aer Lingus","Aeroflot","Aerolineas Argentinas","AeroMexico","Air Astana","Air Baltic","Air Belgium","Air Botswana","Air Cairo","Air China","Air Europa","Air Greenland","Air Mauritius","Air Serbia","Air Seychelles","Air Tahiti Nui","Air Transat","AirAsia","AirAsia X","Air Arabia","Aircalin","Airlink","Allegiant Air","American Eagle","ANA Wings","Arik Air","Arkia","Asky Airlines","Atlantic Airways","Aurigny","Bamboo Airways","Bangkok Airways","Batik Air","Belavia","Biman Bangladesh","Binter Canarias","Blue Air","Breeze Airways","CAL Cargo Airlines","Cape Air","Caribbean Airlines","Cebu Pacific","CemAir","Copa Airlines","Corsair International","Croatia Airlines","Czech Airlines","DAT","Discover Airlines","Donghai Airlines","Drukair","Eastern Airways","Edelweiss Air","EgyptAir","El Al","Enter Air","Ethiopian Airlines","Eurowings","Fiji Airways","FlyArystan","FlyDubai","Flynas","Frontier Airlines","GOL Linhas Aereas","Gulf Air","Hainan Airlines","Hawaiian Airlines","Hong Kong Airlines","Hong Kong Express","IndiGo","ITA Airways","Japan Transocean Air","Jeju Air","JetBlue","Jetstar","Juneyao Air","Kenya Airways","Kulula","LAM Mozambique","Lao Airlines","Level","Loganair","LOT Polish Airlines","Luxair","MIAT Mongolian Airlines","Middle East Airlines","Mokulele Airlines","Norse Atlantic Airways","Norwegian Air Shuttle","Oman Air","Pakistan International Airlines","Peach Aviation","Pegasus Airlines","Philippine Airlines","PLAY","Precision Air","Royal Air Maroc","Royal Brunei Airlines","Royal Jordanian","RwandAir","SAS Scandinavian Airlines","Scoot","Shenzhen Airlines","Skymark Airlines","Smartwings","SriLankan Airlines","Starlux Airlines","Sun Country Airlines","SunExpress","TAP Air Portugal","TAROM","TUI Airways","Tunisair","Ukraine International Airlines","Uzbekistan Airways","VietJet Air","Vietnam Airlines","Volaris","Vueling","WestJet","XiamenAir","ZIPAIR Tokyo","Air Dolomiti","Air Nostrum","Air Macau","Air Niugini","Air Senegal","Air Tanzania","Air Vanuatu","Alliance Airlines","Amaszonas","Andes Lineas Aereas","Azimuth Airlines","Badr Airlines","Berniq Airways","Carpatair","Chair Airlines","China Express Airlines","Conviasa","Daallo Airlines","Eagle Air","Edelweiss","Fastjet","FlySafair","Freebird Airlines","German Airways","Greater Bay Airlines","HiSky","Iraqi Airways","Jazeera Airways","Jet2.com","Kuwait Airways","Lufthansa City Airlines","Mahan Air","Manta Air","Mavi Gok Airlines","Nesma Airlines","Nile Air","Nouvelair","Olympic Air","Paranair","Qingdao Airlines","Qazaq Air","Red Wings Airlines","SalamAir","Sky Airline","Sky Express","SkyUp Airlines","StarFlyer","Tailwind Airlines","Transavia","Ural Airlines","UTair","Uzbekistan Airways","Viva Aerobus","Wideroe","Yemenia","Zambia Airways"
-];
+];;
 const airlineBrand = {
 "Air Canada":"#d71920","Air France":"#173b70","Air India":"#c51e35","Air New Zealand":"#111111","Alaska Airlines":"#006a8e","American Airlines":"#1b4d8c","ANA All Nippon Airways":"#17479e","Asiana Airlines":"#8a1738","Austrian Airlines":"#d71920","Avianca":"#d71920","Azul Brazilian Airlines":"#0072bc","British Airways":"#172b60","Brussels Airlines":"#e32636","Cathay Pacific":"#006564","China Airlines":"#8b1e5a","China Eastern Airlines":"#c51f35","China Southern Airlines":"#0072bc","Delta Air Lines":"#b51f32","easyJet":"#f36c21","Emirates":"#d71920","Etihad Airways":"#a78b50","EVA Air":"#087d62","Finnair":"#1761a0","Garuda Indonesia":"#006a8e","Iberia":"#d71920","Icelandair":"#00529b","Japan Airlines":"#bd1e2d","KLM":"#00a1de","Korean Air":"#0067a5","LATAM Airlines":"#241f5d","Lufthansa":"#f0c400","Malaysia Airlines":"#003b70","Qantas":"#d71920","Qatar Airways":"#5c1734","Ryanair":"#073590","Saudia":"#006c54","Singapore Airlines":"#f0a12b","Southwest Airlines":"#2b6ca3","SWISS":"#d71920","Thai Airways":"#5c2a70","Turkish Airlines":"#d71920","United Airlines":"#005daa","Virgin Atlantic":"#c8102e","Virgin Australia":"#d71920","Wizz Air":"#c5007f"
-};
+};;
 function airlineColor(name){
  if(airlineBrand[name])return airlineBrand[name];
  let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;
@@ -132,8 +109,7 @@ const pickerPanel=document.getElementById('airlinePickerPanel');
 const airlineSelect=document.getElementById('airlineSelect');
 const airlineSearch=document.getElementById('airlineSearch');
 const liveryStatus=document.getElementById('liveryStatus');
-let originalMaterials=[];
-let currentAirline='';
+let api=null,ready=false,originalMaterials=[];
 function populateAirlines(filter=''){
  const needle=filter.trim().toLowerCase();
  airlineSelect.innerHTML='';
@@ -148,12 +124,19 @@ pickerToggle.addEventListener('click',()=>{
  if(opening)airlineSearch.focus();
 });
 airlineSearch.addEventListener('input',()=>populateAirlines(airlineSearch.value));
-airlineSelect.addEventListener('change',()=>applyAirlineLivery(airlineSelect.value));
 function channelColor(material,color){
  const channels=material.channels||(material.channels={});
  let channel=channels.AlbedoPBR||channels.DiffusePBR||channels.DiffuseColor;
- if(!channel){channel=channels.AlbedoPBR={enable:true,color:color.slice()};}
+ if(!channel)channel=channels.AlbedoPBR={enable:true,color:color.slice()};
  channel.enable=true;channel.color=color.slice();
+}
+function hexOrHslToRgb(value){
+ if(value.startsWith('#')){const v=value.slice(1);return [0,2,4].map(i=>parseInt(v.slice(i,i+2),16)/255);}
+ const m=value.match(/hsl\((\d+)\s+(\d+)%\s+(\d+)%\)/);
+ if(!m)return [0.1,0.35,0.6];
+ const h=+m[1]/360,s=+m[2]/100,l=+m[3]/100,a=s*Math.min(l,1-l);
+ const f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));};
+ return [f(0),f(8),f(4)];
 }
 function applyAirlineLivery(name){
  if(!name)return;
@@ -161,137 +144,34 @@ function applyAirlineLivery(name){
  if(!originalMaterials.length){
   api.getMaterialList(function(err,mats){
    if(err||!mats||!mats.length){liveryStatus.textContent='Could not read the aircraft materials.';return;}
-   originalMaterials=mats.map(m=>JSON.parse(JSON.stringify(m)));
-   applyAirlineLivery(name);
+   originalMaterials=mats.map(m=>JSON.parse(JSON.stringify(m)));applyAirlineLivery(name);
   });return;
  }
- const brand=airlineColor(name);
- const bodyRGB=[1,1,1];
- const accentRGB=hexOrHslToRgb(brand);
- let changed=0;
+ const accent=hexOrHslToRgb(airlineColor(name));let changed=0;
  originalMaterials.forEach(source=>{
-  const mat=JSON.parse(JSON.stringify(source));
-  const label=(mat.name||'').toLowerCase();
-  const isTail=/tail|fin|vertical|stabilizer/.test(label);
-  const isBody=/fuselage|body|aircraft|plane|exterior|livery/.test(label);
-  const isWindow=/window|glass|cockpit/.test(label);
-  const isEngine=/engine|fan|turbine|metal|wheel|tyre|tire/.test(label);
-  if(isWindow||isEngine)return;
-  if(isTail||isBody){
-   channelColor(mat,isTail?accentRGB:bodyRGB);
+  const mat=JSON.parse(JSON.stringify(source)),label=(mat.name||'').toLowerCase();
+  const tail=/tail|fin|vertical|stabilizer/.test(label);
+  const body=/fuselage|body|aircraft|plane|exterior|livery/.test(label);
+  if(/window|glass|cockpit|engine|fan|turbine|metal|wheel|tyre|tire/.test(label))return;
+  if(tail||body){
+   channelColor(mat,tail?accent:[1,1,1]);
    api.setMaterial(mat,function(){});
    changed++;
   }
  });
- if(changed===0){
-  liveryStatus.textContent='Airline selected, but this model does not expose identifiable fuselage/tail materials. A proper texture-mapped livery is needed for this model.';
-  return;
- }
- currentAirline=name;
- liveryStatus.textContent=name+' colour preview applied ('+changed+' material(s)). Logos and exact stripe graphics are not included.';
+ liveryStatus.textContent=changed
+  ?name+' colour preview applied ('+changed+' material(s)). Logos and exact stripe graphics are not included.'
+  :name+' selected, but this model has no identifiable fuselage/tail materials. A texture-mapped livery is needed.';
 }
-function hexOrHslToRgb(value){
- if(value.startsWith('#')){
-  const v=value.slice(1);return [0,2,4].map(i=>parseInt(v.slice(i,i+2),16)/255);
- }
- const m=value.match(/hsl\((\d+)\s+(\d+)%\s+(\d+)%\)/);
- if(!m)return [0.1,0.35,0.6];
- const h=+m[1]/360,s=+m[2]/100,l=+m[3]/100;
- const a=s*Math.min(l,1-l);
- const f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));};
- return [f(0),f(8),f(4)];
-}
-
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function setStatus(s){statusText.textContent=s;}
-function stopMotion(){sequence++;if(animationTimer!==null){clearTimeout(animationTimer);animationTimer=null;}}
-function matrixFor(offset,angle){
- const m=baseMatrix.slice(),c=Math.cos(angle),s=Math.sin(angle);
- // Apply pitch to the model's local X axis without accumulating rotations.
- for(let row=0;row<4;row++){
-  const i=4+row,j=8+row,a=m[i],b=m[j];
-  m[i]=a*c+b*s;m[j]=-a*s+b*c;
- }
- m[12]=baseMatrix[12]+offset[0];
- m[13]=baseMatrix[13]+offset[1];
- m[14]=baseMatrix[14]+offset[2];
- return m;
-}
-function putAircraft(offset=[0,0,0],angle=0){
- if(!api||!ready||aircraftNode===null||!baseMatrix)return;
- const matrix=matrixFor(offset,angle);
- api.setMatrix(aircraftNode,matrix,function(err){
-  if(err) setStatus('MODEL CONTROL ERROR');
- });
-}
-function runState(next,token){
- if(token!==sequence||!api||!ready||!baseMatrix)return;
- const started=performance.now();
- const duration=next==='takeoff'?4200:next==='landing'?4200:next==='stall'?3600:Infinity;
- function frame(){
-  if(token!==sequence)return;
-  const t=(performance.now()-started)/1000;
-  let offset=[0,0,0],pitch=0;
-  if(next==='ground'){
-   // Parked: no camera movement and no aircraft movement.
-  }else if(next==='taxi'){
-   offset=[0,0,-unit*(0.48+0.34*Math.sin(t*1.15))];
-  }else if(next==='flying'){
-   offset=[0,unit*0.035*Math.sin(t*1.25),-unit*0.10*Math.sin(t*0.42)];
-   pitch=0.012*Math.sin(t*0.7);
-  }else if(next==='takeoff'){
-   const p=clamp(t/4.2,0,1),smooth=p*p*(3-2*p);
-   offset=[0,unit*(0.95*smooth),-unit*(1.8*smooth)];
-   pitch=-0.13*smooth;
-  }else if(next==='landing'){
-   const p=clamp(t/4.2,0,1),smooth=p*p*(3-2*p);
-   offset=[0,unit*(0.85*(1-smooth)), -unit*(1.45*(1-smooth))];
-   pitch=0.045*Math.sin(p*Math.PI)*(1-p);
-  }else if(next==='stall'){
-   const p=clamp(t/3.6,0,1);
-   const dip=Math.sin(p*Math.PI);
-   offset=[0,-unit*0.48*dip,-unit*0.18*dip];
-   pitch=0.22*dip;
-  }
-  putAircraft(offset,pitch);
-  if(next==='takeoff'&&t>=4.2){applyState('flying');return;}
-  if(next==='landing'&&t>=4.2){applyState('ground');return;}
-  if(next==='stall'&&t>=3.6){applyState('flying');return;}
-  animationTimer=setTimeout(frame,80);
- }
- frame();
-}
-function applyState(next){
- state=Object.prototype.hasOwnProperty.call(labels,next)?next:'flying';
- stopMotion();
- stateSelect.value=state;
- setStatus(labels[state]);
- document.getElementById('aircraft3d').className='state-'+state;
- // CSS animation drives the visible viewer reliably without Sketchfab node access.
-}
-stateSelect.addEventListener('change',()=>applyState(stateSelect.value));
+airlineSelect.addEventListener('change',()=>applyAirlineLivery(airlineSelect.value));
 document.getElementById('changePlane').addEventListener('click',()=>{
  const name=planeInput.value.trim();
  if(!/boeing\s*777|777-?300(?:er)?/i.test(name)){
   alert('The restored HAKAI model is a Boeing 777-300ER.');planeInput.value='Boeing 777';return;
  }
- planeInput.value='Boeing 777';applyState(state);
+ planeInput.value='Boeing 777';
 });
-planeInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('changePlane').click()});
-function chooseAircraftNode(nodes){
- const candidates=nodes.filter(n=>n&&n.type==='MatrixTransform'&&n.instanceID!==undefined);
- if(!candidates.length)return null;
- const score=n=>{
-  const name=(n.name||'').toLowerCase();
-  let points=0;
-  if(/boeing|777|aircraft|airplane|plane/.test(name))points+=100;
-  if(/root|scene|camera|light|material/.test(name))points-=100;
-  if(n.children&&n.children.length)points+=Math.min(20,n.children.length);
-  if(name==='model'||name==='rootnode')points-=30;
-  return points;
- };
- return candidates.slice().sort((a,b)=>score(b)-score(a))[0];
-}
+planeInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('changePlane').click();});
 function startViewer(){
  if(!window.Sketchfab){setTimeout(startViewer,250);return;}
  const client=new Sketchfab(iframe);
@@ -299,75 +179,18 @@ function startViewer(){
   success:function(viewerApi){
    api=viewerApi;
    api.addEventListener('viewerready',function(){
-    ready=true;
+    ready=true;statusText.textContent='READY';
     api.getMaterialList(function(err,mats){if(!err&&mats)originalMaterials=mats.map(m=>JSON.parse(JSON.stringify(m)));});
-    api.getNodeMap(function(err,nodes){
-     // The Viewer API documents a flattened array; tolerate object-shaped
-     // responses too, and expose the actual failure instead of hiding it.
-     const list=Array.isArray(nodes)?nodes:(nodes&&typeof nodes==='object'?Object.values(nodes):[]);
-     if(err){
-      console.error('Sketchfab getNodeMap failed:',err);
-      setStatus('NODE MAP ERROR');
-      return;
-     }
-     if(!list.length){
-      console.error('Sketchfab returned an empty node map:',nodes);
-      setStatus('EMPTY MODEL NODE MAP');
-      return;
-     }
-     if(typeof api.getMatrix!=='function'||typeof api.setMatrix!=='function'){
-      setStatus('AIRCRAFT TRANSFORM UNAVAILABLE');return;
-     }
-     function loadTransform(instanceID,source){
-      if(instanceID===undefined||instanceID===null){setStatus('AIRCRAFT TRANSFORM UNAVAILABLE');return;}
-      api.getMatrix(instanceID,function(matrixErr,matrix){
-       const values=(Array.isArray(matrix)||ArrayBuffer.isView(matrix))?Array.from(matrix):null;
-       if(matrixErr||!values||values.length!==16||!values.every(Number.isFinite)){
-        console.error('Sketchfab getMatrix failed ('+source+'):',matrixErr,matrix,'node:',instanceID);
-        setStatus('AIRCRAFT MATRIX ERROR');
-        return;
-       }
-       aircraftNode=instanceID;
-       baseMatrix=values;
-       const sx=Math.hypot(values[0],values[1],values[2]);
-       const sy=Math.hypot(values[4],values[5],values[6]);
-       const sz=Math.hypot(values[8],values[9],values[10]);
-       unit=Math.max(0.01,(sx+sy+sz)/3);
-       console.info('MADR aircraft transform ready:',source,instanceID);
-       applyState(state);
-      });
-     }
-     // Some Sketchfab models keep their actual movable root outside getNodeMap.
-     // Try that root first; use the named MatrixTransform as a fallback.
-     const chosen=chooseAircraftNode(list);
-     if(typeof api.getRootMatrixNode==='function'){
-      api.getRootMatrixNode(function(rootErr,rootID){
-       if(!rootErr&&rootID!==undefined&&rootID!==null){
-        loadTransform(rootID,'root matrix node');
-       }else if(chosen){
-        console.warn('Sketchfab root matrix unavailable; using model node:',rootErr);
-        loadTransform(chosen.instanceID,'node map');
-       }else{
-        console.error('No root matrix or aircraft transform node:',rootErr);
-        setStatus('AIRCRAFT TRANSFORM UNAVAILABLE');
-       }
-      });
-     }else if(chosen){
-      loadTransform(chosen.instanceID,'node map');
-     }else{
-      setStatus('AIRCRAFT TRANSFORM UNAVAILABLE');
-     }
-    });
    });
    api.start();
   },
-  error:function(){setStatus('3D VIEWER UNAVAILABLE');}
+  error:function(){statusText.textContent='3D VIEWER UNAVAILABLE';}
  });
 }
 const apiScript=document.createElement('script');
 apiScript.src='https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js';
 apiScript.onload=startViewer;
-apiScript.onerror=function(){setStatus('3D VIEWER UNAVAILABLE');};
+apiScript.onerror=function(){statusText.textContent='3D VIEWER UNAVAILABLE';};
 document.head.appendChild(apiScript);
 })();
 </script>
