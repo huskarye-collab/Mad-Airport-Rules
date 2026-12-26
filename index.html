@@ -30,11 +30,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 @media(max-width:760px){#aircraft3d{height:245px}.sim-top{font-size:.6rem}}
 
 
-.livery-tools{margin-top:12px;padding:26px 0 12px;display:flex;justify-content:center;position:relative}
+.livery-tools{margin-top:12px;padding:26px 0 12px;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
 .livery-toggle{position:relative;width:auto;min-width:190px;min-height:42px;padding:9px 18px;font-size:.82rem;border-radius:11px;overflow:visible;background:linear-gradient(110deg,#174d70,#15314b);color:#eaf8ff;border:1px solid #61d9f2;cursor:pointer;isolation:isolate;box-shadow:0 0 8px #27c9ff99,0 0 20px #27c9ff66,inset 0 0 12px #53d8ff22;animation:liveryGlow 2.2s ease-in-out infinite}
 .livery-button-label{position:relative;z-index:2;text-shadow:0 0 10px #b4f5ff88}
 @keyframes liveryGlow{0%,100%{box-shadow:0 0 7px #27c9ff88,0 0 17px #27c9ff55,inset 0 0 10px #53d8ff22}50%{box-shadow:0 0 13px #27c9ffdd,0 0 30px #27c9ff99,0 0 44px #27c9ff44,inset 0 0 15px #53d8ff44}}
-.livery-panel{margin-top:9px;padding:12px;border:1px solid #34516d;border-radius:13px;background:#071727}.livery-panel[hidden]{display:none}.livery-panel input{width:100%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:10px;font:inherit}
+.livery-panel{width:min(100%,480px);margin-top:0;padding:12px;border:1px solid #34516d;border-radius:13px;background:#071727}.livery-panel[hidden]{display:none}.livery-panel input{width:100%;background:#102b44;border:1px solid #34516d;border-radius:9px;color:#fff;padding:10px;font:inherit}
 .airline-results{margin-top:8px;max-height:230px;overflow:auto;display:grid;gap:5px}
 .airline-option{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid #29435e;border-radius:9px;background:#102b44;color:#eef6ff;text-align:left;font:inherit;font-size:.82rem;cursor:pointer}
 .airline-option:hover,.airline-option[aria-selected="true"]{background:#1b4568;border-color:#72dce8}
@@ -55,11 +55,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="wrap hero"><div><div class="eyebrow">Mad Airport • Community Hub</div><h1>Fly smart.<br><span>Play fair.</span></h1><p>Welcome to Mad Airport — the official home for Mad Airport community rules, aviation discovery and helpful search tools. Keep the skies friendly for everyone.</p><div class="actions"><a class="btn primary" href="#rules">Read the rules ↓</a><a class="btn" href="https://discord.gg/WBRjWgzCtf" target="_blank" rel="noopener">Join Discord ↗</a></div></div>
 <div class="sim-panel">
   <div class="sim-top"><span class="live-dot"></span><b>MAD AIRPORT 3D FLIGHT DECK</b><span id="simStatusText">3D AIRCRAFT</span></div>
-  <div id="aircraft3d" aria-label="Interactive Boeing 777-300ER 3D aircraft viewer"><iframe id="sketchfabViewer" title="Boeing 777-300ER by hakai315" src="https://sketchfab.com/models/322e7961d2024bba834887878d2d49a2/embed?api=1&amp;autostart=1&amp;ui_theme=dark&amp;ui_infos=0&amp;ui_controls=1" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><div class="sim-overlay" id="simOverlay">HAKAI 3D MODEL · AIRLINE LIVERY PREVIEW</div></div>
+  <div id="aircraft3d" aria-label="Interactive Boeing 777-300ER 3D aircraft viewer"><iframe id="sketchfabViewer" title="Boeing 777-300ER by hakai315" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen loading="eager"></iframe><div class="sim-overlay" id="simOverlay">HAKAI 3D MODEL · AIRLINE LIVERY PREVIEW</div></div>
   <div class="sim-controls">
     <label class="plane-search"><span>✈</span><input id="planeInput" list="planeChoices" value="Boeing 777" placeholder="Type an aircraft…"><datalist id="planeChoices"><option>Boeing 737</option><option>Boeing 747</option><option>Boeing 777</option><option>Boeing 787</option><option>Airbus A320</option><option>Airbus A330</option><option>Airbus A350</option><option>Airbus A380</option><option>Concorde</option></datalist><button id="changePlane">LOAD</button></label>
     <div class="livery-tools">
-      <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false"><span class="livery-button-label">✈ Choose airline livery · 150+</span></button>
+      <button type="button" class="btn livery-toggle" id="airlinePickerToggle" aria-expanded="false"><span class="livery-button-label">✈ Choose airline · 150+</span></button>
       <div class="livery-panel" id="airlinePickerPanel" hidden>
         <input id="airlineSearch" type="search" placeholder="Search 150+ airlines…" aria-label="Search airlines">
         <div id="airlineSelect" class="airline-results" role="listbox" aria-label="Choose an airline"></div>
@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
         <small>Real airline liveries need a UV-mapped texture made for this exact 3D model. This model does not expose a verified livery texture slot.</small>
       </div>
     </div>
-    <div class="sim-hint">Drag to rotate · Pinch or scroll to zoom · Select an airline</div>
+    <div class="sim-hint">Drag to rotate · Pinch or scroll to zoom · Choose an airline</div>
   </div>
 </div></div>
 <section id="rules"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Community standards</div><h2>Mad Airport Rules</h2><p>Everyone is expected to follow these rules in the server and during matches.</p></div></div><div class="rule-list">
@@ -127,7 +127,7 @@ const liveryStatus=document.getElementById('liveryStatus');
 let api=null,ready=false,originalMaterials=[];
 function logoMarkup(name){
  const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(part=>part[0]).join('').toUpperCase();
- return '<span class="airline-logo"><span class="airline-fallback" aria-hidden="true">'+initials+'</span><img data-airline-logo alt="'+name.replace(/"/g,'&quot;')+' logo" loading="lazy"></span>';
+ return '<span class="airline-logo"><span class="airline-fallback" aria-hidden="true">'+initials+'</span><img data-airline-logo alt="'+name.replace(/"/g,'&quot;')+' logo" loading="lazy" hidden></span>';
 }
 function airlineSlug(name){
  const aliases={
@@ -150,52 +150,63 @@ function airlineSlug(name){
  };
  return aliases[name]||name.normalize('NFKD').replace(/[’']/g,'').replace(/&/g,' and ').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 }
+let airlineCatalogPromise=null;
+function normalizeAirlineName(value){
+ return String(value||'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+}
+function getAirlineCatalog(){
+ if(!airlineCatalogPromise){
+  airlineCatalogPromise=fetch('https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines.json')
+   .then(response=>{if(!response.ok)throw new Error('Airline catalog unavailable');return response.json();})
+   .then(data=>Array.isArray(data)?data:(Array.isArray(data.airlines)?data.airlines:[]));
+ }
+ return airlineCatalogPromise;
+}
 const logoObserver=new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
   if(!entry.isIntersecting)return;
   const img=entry.target;logoObserver.unobserve(img);
   loadAirlineLogo(img.dataset.airlineName,img);
  });
-},{root:airlineSelect,rootMargin:'100px'});
-function loadAirlineLogo(name,img){
+},{root:airlineSelect,rootMargin:'120px'});
+async function loadAirlineLogo(name,img){
  if(img.dataset.loaded==='yes')return;
  img.dataset.loaded='yes';
  const fallback=img.parentElement.querySelector('.airline-fallback');
- if(name==="Aeroflot"){
-  img.onerror=()=>{img.hidden=true;fallback.hidden=false;};
+ const showFallback=()=>{img.hidden=true;fallback.hidden=false;};
+ const showImage=()=>{img.hidden=false;fallback.hidden=true;};
+ img.onload=showImage;
+ img.onerror=showFallback;
+ // Aeroflot's current English/Russian wordmark from its 2025 logo guide,
+ // rather than the historical winged emblem.
+ if(name==='Aeroflot'){
   img.src='https://commons.wikimedia.org/wiki/Special:Redirect/file/AEROFLOT_Logo_white_ru_svg.svg';
   return;
  }
- const slug=airlineSlug(name);
- const candidates=[
-  'https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+slug+'/logo.svg',
-  'https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+slug+'/icon.svg',
-  'https://unpkg.com/soaring-symbols@0.6/dist/airlines/'+slug+'/logo.svg',
-  'https://unpkg.com/soaring-symbols@0.6/dist/airlines/'+slug+'/icon.svg'
- ];
- let attempt=0;
- fallback.hidden=true;img.hidden=false;
- const useFallback=()=>{img.hidden=true;fallback.hidden=false;};
- const tryCommons=async()=>{
-  try{
-   const q=name+' airline logo';
-   const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=180&format=json&origin=*';
-   const response=await fetch(url);
-   if(!response.ok)throw new Error('Commons search failed');
-   const data=await response.json();
-   const pages=Object.values(data.query?.pages||{});
-   const best=pages.find(p=>/logo|roundel|symbol|emblem/i.test(p.title||''))||pages[0];
-   const image=best?.imageinfo?.[0]?.thumburl||best?.imageinfo?.[0]?.url;
-   if(!image)throw new Error('No matching logo');
-   img.onerror=useFallback;img.src=image;
-  }catch(_){useFallback();}
- };
- img.onerror=()=>{
-  attempt++;
-  if(attempt<candidates.length){img.src=candidates[attempt];}
-  else{tryCommons();}
- };
- img.src=candidates[attempt];
+ try{
+  const catalog=await getAirlineCatalog();
+  const aliases={
+   'ANA All Nippon Airways':['ana','all nippon airways'],
+   'Air Baltic':['airBaltic','air baltic'],
+   'SWISS':['Swiss International Air Lines','SWISS'],
+   'Thai Airways':['Thai Airways International','Thai Airways'],
+   'LATAM Airlines':['LATAM Airlines','LATAM Airlines Chile'],
+   'Hong Kong Express':['HK Express','Hong Kong Express'],
+   'Lufthansa City Airlines':['Lufthansa City Airlines','Lufthansa'],
+   'Japan Transocean Air':['Japan Transocean Air','Japan Airlines']
+  };
+  const wanted=[name,...(aliases[name]||[])].map(normalizeAirlineName);
+  const entry=catalog.find(item=>wanted.includes(normalizeAirlineName(item.name)))||
+              catalog.find(item=>wanted.includes(normalizeAirlineName(item.slug)));
+  if(!entry||!entry.slug){showFallback();return;}
+  const assets=entry.assets||{};
+  const kind=assets.logo?'logo':(assets.icon?'icon':null);
+  if(!kind){showFallback();return;}
+  const base='https://cdn.jsdelivr.net/npm/soaring-symbols@0.6/dist/airlines/'+entry.slug+'/';
+  img.src=base+kind+'.svg';
+ }catch(error){
+  showFallback();
+ }
 }
 function populateAirlines(filter=''){
  const needle=filter.trim().toLowerCase();
@@ -220,20 +231,6 @@ pickerToggle.addEventListener('click',()=>{
  if(opening)airlineSearch.focus();
 });
 airlineSearch.addEventListener('input',()=>populateAirlines(airlineSearch.value));
-function channelColor(material,color){
- const channels=material.channels||(material.channels={});
- let channel=channels.AlbedoPBR||channels.DiffusePBR||channels.DiffuseColor;
- if(!channel)channel=channels.AlbedoPBR={enable:true,color:color.slice()};
- channel.enable=true;channel.color=color.slice();
-}
-function hexOrHslToRgb(value){
- if(value.startsWith('#')){const v=value.slice(1);return [0,2,4].map(i=>parseInt(v.slice(i,i+2),16)/255);}
- const m=value.match(/hsl\((\d+)\s+(\d+)%\s+(\d+)%\)/);
- if(!m)return [0.1,0.35,0.6];
- const h=+m[1]/360,s=+m[2]/100,l=+m[3]/100,a=s*Math.min(l,1-l);
- const f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));};
- return [f(0),f(8),f(4)];
-}
 function applyAirlineLivery(name){
  if(!name)return;
  if(!api||!ready){liveryStatus.textContent='The 3D viewer is still loading. Try again in a moment.';return;}
@@ -244,7 +241,7 @@ function applyAirlineLivery(name){
 document.getElementById('changePlane').addEventListener('click',()=>{
  const name=planeInput.value.trim();
  if(!/boeing\s*777|777-?300(?:er)?/i.test(name)){
-  alert('The restored HAKAI model is a Boeing 777-300ER.');planeInput.value='Boeing 777';return;
+  alert('Only the Boeing 777-300ER model is currently installed in this viewer.');planeInput.value='Boeing 777';return;
  }
  planeInput.value='Boeing 777';
 });
